@@ -70,7 +70,7 @@ TypeScript and React or Svelte on the front, Node, Bun, Go or Rust behind it, Po
 ## Recent activity
 
 <!--START_SECTION:activity-->
-1. ❌ Closed PR [#172](https://github.com/kanakkholwal/nexonauts/pull/172) in [kanakkholwal/nexonauts](https://github.com/kanakkholwal/nexonauts)
+1. ❗ Opened issue [#1461](https://github.com/mozarkai/optics-framework/issues/1461) in [mozarkai/optics-framework](https://github.com/mozarkai/optics-framework)
 <!--END_SECTION:activity-->
 
 [![Activity graph](https://github-readme-activity-graph.vercel.app/graph?username=kanakkholwal&theme=github-dark-dimmed&custom_title=Kanak%20Activity%20Graph&hide_border=true)](https://github.com/ashutosh00710/github-readme-activity-graph)
