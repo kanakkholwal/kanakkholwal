@@ -70,7 +70,7 @@ TypeScript and React or Svelte on the front, Node, Bun, Go or Rust behind it, Po
 ## Recent activity
 
 <!--START_SECTION:activity-->
-1. 🎉 Merged PR [#144](https://github.com/kanakkholwal/recast/pull/144) in [kanakkholwal/recast](https://github.com/kanakkholwal/recast)
+1. 🎉 Merged PR [#1](https://github.com/kanakkholwal/airlock/pull/1) in [kanakkholwal/airlock](https://github.com/kanakkholwal/airlock)
 <!--END_SECTION:activity-->
 
 [![Activity graph](https://github-readme-activity-graph.vercel.app/graph?username=kanakkholwal&theme=github-dark-dimmed&custom_title=Kanak%20Activity%20Graph&hide_border=true)](https://github.com/ashutosh00710/github-readme-activity-graph)
