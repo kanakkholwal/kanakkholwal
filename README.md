@@ -70,7 +70,7 @@ TypeScript and React or Svelte on the front, Node, Bun, Go or Rust behind it, Po
 ## Recent activity
 
 <!--START_SECTION:activity-->
-1. ❌ Closed PR [#102](https://github.com/kanakkholwal/college-ecosystem/pull/102) in [kanakkholwal/college-ecosystem](https://github.com/kanakkholwal/college-ecosystem)
+1. 🗣 Commented on [#3074](https://github.com/kane50613/takumi/issues/3074#issuecomment-8060517364) in [kane50613/takumi](https://github.com/kane50613/takumi)
 <!--END_SECTION:activity-->
 
 [![Activity graph](https://github-readme-activity-graph.vercel.app/graph?username=kanakkholwal&theme=github-dark-dimmed&custom_title=Kanak%20Activity%20Graph&hide_border=true)](https://github.com/ashutosh00710/github-readme-activity-graph)
