@@ -50,13 +50,13 @@ export const chartAxis = tv({
 export const chartTooltip = tv({
   slots: {
     panel:
-      "pointer-events-none min-w-32 overflow-hidden rounded-lg border border-border bg-popover/95 px-3 py-2.5 text-popover-foreground shadow-lg backdrop-blur-md",
+      "pointer-events-none min-w-32 overflow-hidden rounded-lg bg-popover/95 px-3 py-2.5 text-popover-foreground shadow-(--overlay-shadow)",
     title: "mb-2 font-medium text-foreground text-xs",
     rows: "grid gap-1.5",
     row: "flex w-full items-center gap-2 text-xs",
     indicator: "shrink-0 rounded-[2px] border-(--indicator) bg-(--indicator)",
     label: "flex-1 text-muted-foreground",
-    value: "font-medium font-mono text-foreground tabular-nums",
+    value: "font-medium text-foreground tabular-nums",
     pill: "pointer-events-none flex h-6 items-center overflow-hidden rounded-full bg-foreground px-3 font-medium text-background text-xs shadow-lg",
   },
   variants: {

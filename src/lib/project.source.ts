@@ -1,19 +1,20 @@
 import "@tanstack/react-start/server-only";
-import { projects } from "fumadocs-mdx:collections/server";
-import { loader } from "fumadocs-core/source";
-import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
+import { loader } from "@docvia/core/source";
 import { OG_VERSION } from "~/og/version";
+import { projects } from "./collections";
 import { type ProjectType, toMeta } from "./content.types";
 
 export type { ProjectType };
 
-export const source = loader({
-  baseUrl: "/projects",
-  source: projects.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
-});
+export const source = loader({ baseUrl: "/projects", source: projects.toDocviaSource() });
 
-/** Sorted by `order`, then newest `lastModified`. */
+/** End of a `dates` range like "Feb 2025 - Present" as a timestamp; "Present" sorts first. */
+function endTime(dates: string) {
+  const end = dates.split(" - ").at(-1)?.trim() ?? "";
+  return end === "Present" ? Number.POSITIVE_INFINITY : Date.parse(`1 ${end}`) || 0;
+}
+
+/** Sorted by `order`, then most recent `dates`. */
 export function getProjectList(): ProjectType[] {
   return source
     .getPages()
@@ -22,7 +23,7 @@ export function getProjectList(): ProjectType[] {
       if ((a.order ?? 99) !== (b.order ?? 99)) {
         return (a.order ?? 99) - (b.order ?? 99);
       }
-      return new Date(b.lastModified ?? 0).getTime() - new Date(a.lastModified ?? 0).getTime();
+      return endTime(b.dates) - endTime(a.dates) || 0;
     });
 }
 

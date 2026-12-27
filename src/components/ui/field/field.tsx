@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Label } from "@/components/ui/label/label";
-import { Separator } from "@/components/ui/separator/separator";
 import { cn } from "@/lib/cn";
+import { Separator } from "@/components/ui/separator/separator";
 import {
   type FieldErrorEntry,
   type FieldLegendVariant,

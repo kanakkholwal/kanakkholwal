@@ -1,12 +1,12 @@
 export {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
   type TableProps,
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
   TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
 } from "./table";
-export { type TableDensity, type TableVariant, table } from "./variants";
+export { table, type TableVariant, type TableDensity } from "./variants";

@@ -1,11 +1,11 @@
 "use client";
 
-import { useChart } from "@/components/charts/chart/chart";
 import { fittedTicks, X_TICK_GAP, Y_TICK_GAP } from "@/components/charts/chart/core";
 import { CHART_DURATION, CHART_EASE_CSS } from "@/components/charts/chart/motion";
+import { useChart } from "@/components/charts/chart/chart";
 import { cn } from "@/lib/cn";
-import { useBarChart } from "./bar-chart";
 import { barChart } from "./variants";
+import { useBarChart } from "./bar-chart";
 
 const slide = `transform ${CHART_DURATION.update}ms ${CHART_EASE_CSS}`;
 

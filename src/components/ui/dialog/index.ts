@@ -1,11 +1,11 @@
 export {
   Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
 } from "./dialog";
-export { type DialogSize, type DialogVariant, dialogFrame, dialogWidth } from "./variants";
+export { dialogFrame, type DialogVariant, type DialogMotion, dialogWidth, type DialogSize } from "./variants";

@@ -1,9 +1,9 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { CHART_EASE_CSS } from "@/components/charts/chart/motion";
 import { useChart } from "@/components/charts/chart/chart";
 import { useActivePoint } from "@/components/charts/chart/frame";
-import { CHART_EASE_CSS } from "@/components/charts/chart/motion";
 import { usePlot } from "@/components/charts/chart/time-series";
 import { cn } from "@/lib/cn";
 import { MARKER_ENTER, REVEAL_DURATION } from "./core";

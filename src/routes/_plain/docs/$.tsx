@@ -1,9 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Suspense } from "react";
 import { appConfig } from "root/project.config";
 import { Page } from "@/components/site/page";
-import { ProseSkeleton } from "@/components/site/skeletons";
-import { docBody } from "@/lib/content";
 import ArticlePage from "~/features/docs/article";
 import WritingIndex, { categoryNote } from "~/features/docs/client";
 import { getWriting } from "~/features/docs/server";
@@ -22,10 +19,11 @@ export const Route = createFileRoute("/_plain/docs/$")({
       return { kind: "category" as const, category: slugs[0], posts };
     }
     const [article, posts] = await Promise.all([getDocPage({ data: slugs }), getWriting()]);
-    await docBody.preload(article.doc.path);
     return {
       kind: "article" as const,
       doc: article.doc,
+      content: article.content,
+      toc: article.toc,
       readTime: article.readTime,
       others: posts.filter((p) => p.url !== article.doc.url),
     };
@@ -56,7 +54,7 @@ export const Route = createFileRoute("/_plain/docs/$")({
           description: doc.description,
           path: doc.url,
           image,
-          modified: doc.lastModified ? new Date(doc.lastModified).toISOString() : undefined,
+          modified: new Date(doc.updated ?? doc.date).toISOString(),
         }),
         breadcrumbs(["Writing", "/docs"], [category, `/docs/${category}`], [doc.title, doc.url]),
       ],
@@ -72,9 +70,13 @@ function DocsSplatPage() {
       {data.kind === "category" ? (
         <WritingIndex posts={data.posts} category={data.category} />
       ) : (
-        <Suspense fallback={<ProseSkeleton />}>
-          <ArticlePage doc={data.doc} readTime={data.readTime} others={data.others} />
-        </Suspense>
+        <ArticlePage
+          doc={data.doc}
+          content={data.content}
+          toc={data.toc}
+          readTime={data.readTime}
+          others={data.others}
+        />
       )}
     </Page>
   );

@@ -8,7 +8,7 @@ const BUILT_WITH = [
   { name: "TanStack Start", role: "Framework", href: "https://tanstack.com/start" },
   { name: "Base UI", role: "Primitives", href: "https://base-ui.com" },
   { name: "Tailwind CSS", role: "Styling", href: "https://tailwindcss.com" },
-  { name: "Fumadocs", role: "Writing", href: "https://fumadocs.dev" },
+  { name: "Docvia", role: "Writing", href: "https://docvia.dev" },
   { name: "Geist Pixel", role: "Display type", href: "https://vercel.com/font" },
   { name: "Solar", role: "Icons", href: "https://icon-sets.iconify.design/solar/" },
   { name: "Simple Icons", role: "Brand marks", href: "https://simpleicons.org" },

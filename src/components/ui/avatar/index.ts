@@ -1,2 +1,2 @@
-export { Avatar, AvatarFallback, AvatarImage } from "./avatar";
-export { type AvatarShape, type AvatarSize, avatar } from "./variants";
+export { Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount } from "./avatar";
+export { avatar, avatarGroup, type AvatarSize, type AvatarShape } from "./variants";

@@ -13,15 +13,15 @@ import { ErrorBoundary } from "@/components/utils/error-boundary";
 import { PostList } from "@/components/writing/post-list";
 import { useProjects } from "@/lib/content";
 import { OG_VERSION } from "~/og/version";
-import { getDocsIndex } from "~/server/content";
+import { getDocsIndex, getWorkBodies } from "~/server/content";
 import { getHomeData } from "~/server/home";
 import { seo } from "~/utils/seo";
 import { profilePage } from "~/utils/structured-data";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [home, docs] = await Promise.all([getHomeData(), getDocsIndex()]);
-    return { home, docs: docs.slice(0, 4) };
+    const [home, docs, workBodies] = await Promise.all([getHomeData(), getDocsIndex(), getWorkBodies()]);
+    return { home, docs: docs.slice(0, 4), workBodies };
   },
   staleTime: 5 * 60_000,
   head: () => ({
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { home, docs } = Route.useLoaderData();
+  const { home, docs, workBodies } = Route.useLoaderData();
   const projects = useProjects();
 
   return (
@@ -74,7 +74,7 @@ function HomePage() {
         index={4}
       >
         <ErrorBoundary>
-          <Experience />
+          <Experience bodies={workBodies} />
         </ErrorBoundary>
       </Section>
 
@@ -117,7 +117,12 @@ function HomePage() {
           }
         >
           <PostList
-            posts={docs.map((d) => ({ url: d.url, title: d.title, description: d.description, date: d.lastModified }))}
+            posts={docs.map((d) => ({
+              url: d.url,
+              title: d.title,
+              description: d.description,
+              date: d.updated ?? d.date,
+            }))}
           />
         </Section>
       ) : null}

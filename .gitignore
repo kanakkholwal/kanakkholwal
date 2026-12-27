@@ -8,7 +8,6 @@
 /coverage
 
 # generated content
-.source
 # next.js
 /.next/
 /out/
@@ -65,3 +64,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# baby-ui CLI undo snapshots
+/.baby-ui/history/

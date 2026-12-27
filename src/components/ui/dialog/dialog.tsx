@@ -5,11 +5,12 @@ import type { ComponentProps, ReactNode } from "react";
 import { createContext, useContext, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
-import { type DialogSize, type DialogVariant, dialogFrame, dialogWidth } from "./variants";
+import { type DialogMotion, type DialogSize, type DialogVariant, dialogFrame, dialogWidth } from "./variants";
 
-export type { DialogSize, DialogVariant };
+export type { DialogMotion, DialogSize, DialogVariant };
 
 type Ctx = {
+  motion: DialogMotion;
   size: DialogSize;
   variant: DialogVariant;
   /** The rim slot below the surface; DialogFooter portals into it. */
@@ -29,7 +30,8 @@ export function Dialog({
   children,
   open,
   defaultOpen = false,
-  size = "md",
+  motion = "zoom",
+  size = "default",
   variant = "default",
   dismissOnBackdrop = true,
   onOpenChange,
@@ -37,6 +39,7 @@ export function Dialog({
   children?: ReactNode;
   open?: boolean;
   defaultOpen?: boolean;
+  motion?: DialogMotion;
   size?: DialogSize;
   variant?: DialogVariant;
   dismissOnBackdrop?: boolean;
@@ -44,7 +47,7 @@ export function Dialog({
 }) {
   const [footerEl, setFooterEl] = useState<HTMLDivElement | null>(null);
 
-  const ctx = useMemo(() => ({ size, variant, footerEl, setFooterEl }), [size, variant, footerEl]);
+  const ctx = useMemo(() => ({ motion, size, variant, footerEl, setFooterEl }), [motion, size, variant, footerEl]);
 
   return (
     <DialogCtx.Provider value={ctx}>
@@ -66,14 +69,17 @@ export function DialogTrigger({ className, ...props }: ComponentProps<typeof Dia
 
 export function DialogContent({ className, children }: ComponentProps<typeof DialogPrimitive.Popup>) {
   const dialog = useDialog();
-  const styles = dialogFrame({ variant: dialog.variant });
+  const styles = dialogFrame({ motion: dialog.motion, variant: dialog.variant });
 
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop data-slot="dialog-backdrop" className={styles.backdrop()} />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
+        data-motion={dialog.motion}
         data-variant={dialog.variant}
+        // Base UI marks the page inert but omits aria-modal, which screen readers expect.
+        aria-modal="true"
         className={cn(
           styles.popup(),
           styles.panel(),

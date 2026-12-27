@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from "react";
-import { RollingDigits } from "@/components/text/rolling-digits/rolling-digits";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty/empty";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group/toggle-group";
 import { cn } from "@/lib/cn";
+import { RollingDigits } from "@/components/text/rolling-digits/rolling-digits";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group/index";
 import {
   combineTotals,
   formatChange,
@@ -16,10 +16,10 @@ import {
   rangeTrend,
   trailingSum,
 } from "./core";
+import { NPM_STATS_LAYOUT, type NpmStatsRange, type NpmStatsVariant, npmStats } from "./variants";
 import { NpmDownloadsChart } from "./downloads-chart";
 import { NpmPackageBreakdown } from "./package-breakdown";
 import { TrendBadge } from "./trend-badge";
-import { NPM_STATS_LAYOUT, type NpmStatsRange, type NpmStatsVariant, npmStats } from "./variants";
 
 export type { NpmPackage, NpmStatsLabels, NpmStatsRange, NpmStatsVariant };
 
@@ -112,7 +112,7 @@ export function NpmStats({
               <span className={styles.factNote()}>{formatDayTick(facts.peak.date, locale)}</span>
             </>
           ) : (
-            "–"
+            "-"
           )}
         </Fact>
         <Fact label={labels.busiestWeekday} styles={styles}>
@@ -122,17 +122,17 @@ export function NpmStats({
               <span className={styles.factNote()}>{labels.overAverage(formatChange(facts.weekday.lift, locale))}</span>
             </>
           ) : (
-            "–"
+            "-"
           )}
         </Fact>
         <Fact label={labels.fastestGrowing} styles={styles}>
           {facts.leader ? (
             <>
-              <span className="font-mono">{facts.leader.name}</span>{" "}
+              <span className="text-foreground">{facts.leader.name}</span>{" "}
               <span className={styles.factNote()}>{formatChange(facts.leader.ratio, locale)}</span>
             </>
           ) : (
-            "–"
+            "-"
           )}
         </Fact>
       </dl>
@@ -211,7 +211,7 @@ function Figure({
       value={value}
       format={format}
       durationMs={900}
-      size="md"
+      size="default"
       className={cn("font-bold text-foreground", className)}
     />
   ) : (

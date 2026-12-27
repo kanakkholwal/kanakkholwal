@@ -1,2 +1,2 @@
-export { ScrollProgress, type ScrollProgressProps } from "./scroll-progress";
-export { type ScrollProgressPosition, scrollPercent, scrollProgress } from "./variants";
+export { type ScrollProgressProps, ScrollProgress } from "./scroll-progress";
+export { scrollProgress, type ScrollProgressPosition, scrollPercent } from "./variants";

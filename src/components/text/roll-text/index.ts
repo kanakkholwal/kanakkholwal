@@ -1,3 +1,3 @@
-export { RollText, type RollTextProps } from "./roll-text";
+export { type RollTextProps, RollText } from "./roll-text";
 export { rollSwap, rollSwapSlide, rollSwapTilt, swapChars, tiltTiming } from "./swap";
-export { ROLL_DONE, type RollStagger, type RollTextMotion, type RollTextSize, rollText } from "./variants";
+export { rollText, type RollTextSize, type RollTextMotion, ROLL_DONE, type RollStagger } from "./variants";

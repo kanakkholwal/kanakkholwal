@@ -1,2 +1,2 @@
-export { ShimmerText, type ShimmerTextProps } from "./shimmer-text";
-export { type ShimmerTextSize, shimmerText } from "./variants";
+export { type ShimmerTextProps, ShimmerText } from "./shimmer-text";
+export { shimmerText, type ShimmerTextSize, type ShimmerTextVariant } from "./variants";

@@ -1,39 +1,39 @@
-export { Bar, type BarProps } from "./bar";
-export { type BarAxisProps, BarXAxis, BarYAxis } from "./bar-axes";
 export {
-  BarChart,
-  type BarChartProps,
-  type BarContextValue,
   type DisplayedBar,
+  type BarContextValue,
   useBarChart,
+  type BarChartProps,
+  BarChart,
   useBarRegistration,
 } from "./bar-chart";
+export { type BarAxisProps, BarXAxis, BarYAxis } from "./bar-axes";
+export { type BarTooltipProps, BarTooltip } from "./bar-tooltip";
+export { type BarProps, Bar } from "./bar";
 export {
+  type Rect,
   type BarRect,
+  ENTER_MS,
+  UPDATE_MS,
+  STAGGER_SHARE,
+  SQUARE_GAP,
+  PULSE_MS,
+  SWEEP_MS,
+  EASE_IN_OUT,
+  categoryOf,
   barDomain,
   barLayout,
-  categoryOf,
   collapsed,
-  type DepthFaces,
-  depthFaces,
-  EASE_IN_OUT,
-  ENTER_MS,
-  enterSpan,
   lerpRect,
-  nearestBand,
-  PULSE_MS,
-  pulseRect,
-  type Rect,
-  SQUARE_GAP,
-  STAGGER_SHARE,
-  SWEEP_MS,
-  SWEEP_STOPS,
-  skeletonHeights,
+  staggerDelay,
+  enterSpan,
   squareColumn,
   squareDelay,
-  staggerDelay,
+  type DepthFaces,
+  depthFaces,
+  pulseRect,
+  skeletonHeights,
+  SWEEP_STOPS,
+  nearestBand,
   summarizeBars,
-  UPDATE_MS,
 } from "./bar-core";
-export { BarTooltip, type BarTooltipProps } from "./bar-tooltip";
-export { type BarEntrance, type BarLineCap, type BarOrientationVariant, type BarVariant, barChart } from "./variants";
+export { barChart, type BarOrientationVariant, type BarVariant, type BarLineCap, type BarEntrance } from "./variants";

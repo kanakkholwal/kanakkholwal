@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 // Port of baby-ui's gate: comments max 2 prose lines, no blank comment lines, banners or file headers.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOTS = ["src", "scripts"].map((dir) => join(ROOT, dir));
-const TOP_LEVEL = ["vite.config.ts", "source.config.ts", "project.config.ts"].map((f) => join(ROOT, f));
+const TOP_LEVEL = ["vite.config.ts", "docvia.config.ts", "project.config.ts"].map((f) => join(ROOT, f));
 const SKIP = new Set(["node_modules", "dist", ".wrangler", ".tanstack", "public"]);
 const GENERATED = /(routeTree\.gen\.ts|icons[\\/]generated\.ts)$/;
 const EXT = /\.(ts|tsx|js|jsx|mjs)$/;

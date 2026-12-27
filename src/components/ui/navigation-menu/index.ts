@@ -1,11 +1,27 @@
 export {
   NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuIndicator,
-  NavigationMenuItem,
-  NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuItem,
   NavigationMenuTrigger,
+  NavigationMenuContent,
+  NavigationMenuBody,
+  NavigationMenuFooter,
+  NavigationMenuFeature,
+  NavigationMenuMedia,
+  NavigationMenuTitle,
+  NavigationMenuDescription,
+  NavigationMenuGroup,
+  NavigationMenuGroupLabel,
   NavigationMenuViewport,
+  NavigationMenuLink,
+  NavigationMenuIndicator,
 } from "./navigation-menu";
-export { type NavigationMenuSize, navigationMenu, navigationMenuTriggerStyle } from "./variants";
+export {
+  navigationMenuTriggerStyle,
+  type NavigationMenuSize,
+  navigationMenu,
+  type NavigationMenuVariant,
+  type NavigationMenuMotion,
+  navigationMenuLink,
+  type NavigationMenuLinkVariant,
+} from "./variants";

@@ -1,11 +1,10 @@
 "use client";
 
 import { type CSSProperties, useId, useLayoutEffect, useRef } from "react";
-import { useChart } from "@/components/charts/chart/chart";
 import { seriesColor } from "@/components/charts/chart/core";
 import { CHART_EASE, type Playback, prefersReducedMotion, tween } from "@/components/charts/chart/motion";
+import { useChart } from "@/components/charts/chart/chart";
 import { cn } from "@/lib/cn";
-import { type DisplayedBar, useBarChart, useBarRegistration } from "./bar-chart";
 import {
   depthFaces,
   EASE_IN_OUT,
@@ -17,6 +16,7 @@ import {
   squareDelay,
 } from "./bar-core";
 import { type BarLineCap, barChart } from "./variants";
+import { type DisplayedBar, useBarChart, useBarRegistration } from "./bar-chart";
 
 export interface BarProps {
   dataKey: string;
@@ -159,6 +159,7 @@ function Squares({ d, vertical, color }: { d: DisplayedBar; vertical: boolean; c
         }
         return (
           <rect
+            // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
             key={j}
             x={cell.x}
             y={cell.y}

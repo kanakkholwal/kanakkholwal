@@ -64,7 +64,7 @@ export function SiteFooter() {
           <p className="max-w-56 text-muted-foreground text-sm text-pretty">
             Product engineer. Building interfaces that feel fast and considered.
           </p>
-          <p className="flex items-center gap-1.5 font-mono text-muted-foreground text-xs tabular-nums">
+          <p className="flex items-center gap-1.5 text-muted-foreground text-xs tabular-nums">
             <Icon name="map-pin" className="size-3.5" />
             {appConfig.location}
             <span aria-hidden>·</span>
@@ -73,7 +73,7 @@ export function SiteFooter() {
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5 text-sm">
-            <p className="font-mono text-muted-foreground text-xs">{col.title}</p>
+            <p className="text-muted-foreground text-xs">{col.title}</p>
             {col.links.map((l) => (
               <Link
                 key={l.href}
@@ -87,7 +87,7 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="mt-12 flex items-center justify-between gap-4 font-mono text-muted-foreground text-xs">
+      <div className="mt-12 flex items-center justify-between gap-4 text-muted-foreground text-xs">
         <span>
           © {new Date().getFullYear()} {appConfig.displayName}
         </span>

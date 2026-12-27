@@ -1,2 +1,3 @@
 export { ToggleGroup, ToggleGroupItem } from "./toggle-group";
-export { type ToggleGroupSize, type ToggleGroupVariant, toggleGroup } from "./variants";
+export { attachSegmentPill } from "./segment";
+export { toggleGroup, type ToggleGroupVariant, type ToggleGroupSize } from "./variants";

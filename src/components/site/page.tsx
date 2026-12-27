@@ -46,7 +46,7 @@ export function PageHeader({
 }) {
   return (
     <header className={cn("rise mb-14 flex flex-col gap-3", className)}>
-      {eyebrow ? <p className="font-mono text-muted-foreground text-xs">{eyebrow}</p> : null}
+      {eyebrow ? <p className="text-muted-foreground text-xs">{eyebrow}</p> : null}
       <PixelHeading as="h1" className="text-4xl">
         {title}
       </PixelHeading>
@@ -56,7 +56,7 @@ export function PageHeader({
   );
 }
 
-/** A titled block; on desktop it opens with a dashed rule across the pane and a mono number. */
+/** A titled block; on desktop it opens with a dashed rule across the pane and a number. */
 export function Section({
   id,
   title,
@@ -94,12 +94,12 @@ export function Section({
         <div className="flex min-w-0 items-baseline gap-2.5">
           {icon ? <IconChip name={icon} className="self-center" /> : null}
           {number !== undefined ? (
-            <span className="font-mono text-accent-ink text-xs tabular-nums">{String(number).padStart(2, "0")}</span>
+            <span className="text-accent-ink text-xs tabular-nums">{String(number).padStart(2, "0")}</span>
           ) : null}
           <PixelHeading id={id ? `${id}-title` : undefined} className="shrink-0 text-2xl">
             {title}
           </PixelHeading>
-          {meta ? <span className="font-mono text-muted-foreground text-xs tabular-nums">{meta}</span> : null}
+          {meta ? <span className="text-muted-foreground text-xs tabular-nums">{meta}</span> : null}
           {description ? (
             <span className="hidden truncate text-muted-foreground text-sm md:inline">{description}</span>
           ) : null}
@@ -111,9 +111,9 @@ export function Section({
   );
 }
 
-/** Mono, muted label for dates, counts and other metadata. */
+/** Muted label for dates, counts and other metadata. */
 export function Meta({ className, ...props }: ComponentProps<"span">) {
-  return <span className={cn("font-mono text-muted-foreground text-xs tabular-nums", className)} {...props} />;
+  return <span className={cn("text-muted-foreground text-xs tabular-nums", className)} {...props} />;
 }
 
 /** The framed well from the reference: a card rim around a raised body. */

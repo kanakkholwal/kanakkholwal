@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useChart } from "@/components/charts/chart/chart";
 import {
   type FadeEdges,
   fadeStops,
@@ -10,8 +9,9 @@ import {
   seriesColor,
   seriesVisibleInPhase,
 } from "@/components/charts/chart/core";
-import { useActivePoint } from "@/components/charts/chart/frame";
 import { CHART_DURATION, tween } from "@/components/charts/chart/motion";
+import { useChart } from "@/components/charts/chart/chart";
+import { useActivePoint } from "@/components/charts/chart/frame";
 import {
   TimeSeriesChart,
   type TimeSeriesChartProps,
@@ -22,8 +22,8 @@ import { HighlightBand } from "@/components/charts/chart-series/highlight";
 import { LoadingPulse, LoadingSweep } from "@/components/charts/chart-series/loading";
 import { SeriesMarkers } from "@/components/charts/chart-series/markers";
 import type { SeriesLoadingStyle } from "@/components/charts/chart-series/variants";
-import { LINE_CURVES, type LineCurve } from "@/components/charts/line-chart/variants";
 import { cn } from "@/lib/cn";
+import { LINE_CURVES, type LineCurve } from "@/components/charts/line-chart/variants";
 import { areaPath, type Band, bandPoints, bandSignature, stackMax } from "./geometry";
 import { type AreaVariant, area } from "./variants";
 

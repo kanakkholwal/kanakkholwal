@@ -34,7 +34,7 @@ export function StatGrid({ cells, className }: { cells: StatCell[]; className?: 
           <dd className="font-medium text-2xl tabular-nums">
             <Figure cell={c} />
           </dd>
-          {c.note ? <dd className="truncate font-mono text-muted-foreground text-xs tabular-nums">{c.note}</dd> : null}
+          {c.note ? <dd className="truncate text-muted-foreground text-xs tabular-nums">{c.note}</dd> : null}
         </div>
       ))}
     </dl>
@@ -57,7 +57,7 @@ export function StatTiles({ cells, className }: { cells: StatCell[]; className?:
           <dd className="font-medium text-2xl tabular-nums">
             <Figure cell={c} />
           </dd>
-          {c.note ? <dd className="truncate font-mono text-muted-foreground text-xs tabular-nums">{c.note}</dd> : null}
+          {c.note ? <dd className="truncate text-muted-foreground text-xs tabular-nums">{c.note}</dd> : null}
         </div>
       ))}
     </dl>

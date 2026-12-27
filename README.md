@@ -86,7 +86,7 @@ The portfolio is a TanStack Start app on Cloudflare Workers, built on my own com
 
 - **UI**: [Baby UI](https://github.com/kanakkholwal/baby-ui) components and tokens, installed with the shadcn CLI into `src/components/{ui,blocks,charts,text}`. Geist, Geist Mono and Geist Pixel. Solar and Simple Icons, generated from `src/components/icons/icons.json`.
 - **Motion**: CSS only, on Baby UI's motion tokens. Page changes use the View Transitions API; text uses Baby UI's text effects.
-- **Content**: MDX through fumadocs. Projects in `src/resume/projects`, work in `src/resume/work`, writing in `content/`.
+- **Content**: Markdown compiled by [Docvia](https://docvia.dev) (`docvia.config.ts`), with `:::directive` components registered in `src/components/prose/registry.ts`. Projects in `src/resume/projects`, work in `src/resume/work`, writing in `content/`.
 - **Data**: GitHub (GraphQL), npm, Medium, Google Analytics (Data API) and PostHog (HogQL), fetched on the server only and cached across Worker isolates with the Cache API.
 - **OG images**: rendered with takumi in `src/og`.
 

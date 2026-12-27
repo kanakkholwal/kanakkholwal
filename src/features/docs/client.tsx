@@ -25,7 +25,7 @@ export const writingRows = (posts: WritingPost[]) =>
 function CategoryNav({ posts }: { posts: WritingPost[] }) {
   const counts = new Map<string, number>();
   for (const p of posts) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
-  const styles = toggleGroup({ variant: "outline", size: "md" });
+  const styles = toggleGroup({ variant: "outline", size: "default" });
   const items = [{ href: "/docs", label: "all", count: posts.length, current: true }].concat(
     [...counts].map(([c, count]) => ({ href: `/docs/${c}`, label: c, count, current: false })),
   );
@@ -41,7 +41,7 @@ function CategoryNav({ posts }: { posts: WritingPost[] }) {
           className={styles.item()}
         >
           {item.label}
-          <span className="font-mono text-muted-foreground tabular-nums">{item.count}</span>
+          <span className="text-muted-foreground tabular-nums">{item.count}</span>
         </Link>
       ))}
     </nav>

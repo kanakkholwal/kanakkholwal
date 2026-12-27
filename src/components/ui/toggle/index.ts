@@ -1,2 +1,3 @@
-export { Toggle, type ToggleProps } from "./toggle";
-export { type ToggleSize, type ToggleVariant, toggleButton, toggleButton as toggleVariants } from "./variants";
+export { type ToggleProps, Toggle } from "./toggle";
+export { toggleButton, type ToggleVariant, type ToggleSize } from "./variants";
+export { toggleButton as toggleVariants } from "./variants";

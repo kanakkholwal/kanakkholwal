@@ -3,12 +3,12 @@
 import { type CSSProperties, type ReactNode, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
-import { useChart } from "./chart";
 import { type ActivePoint, type Datum, toDate } from "./core";
-import { ActivePointProvider, useActivePoint } from "./frame";
 import { CHART_SPRING, Spring, type SpringConfig } from "./motion";
-import { usePlot } from "./time-series";
 import { type ChartTooltipIndicator, chartTooltip } from "./variants";
+import { useChart } from "./chart";
+import { ActivePointProvider, useActivePoint } from "./frame";
+import { usePlot } from "./time-series";
 
 const TICKER_ROW = 24;
 const COMPACT_TICKER = 60;
@@ -148,7 +148,11 @@ function DatePill({ active, instant }: { active: ActivePoint | null; instant: bo
             </div>
             <div ref={dayRef} className="flex flex-col">
               {days.map((d, i) => (
-                <span key={i} className="flex h-6 items-center justify-center tabular-nums">
+                <span
+                  // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
+                  key={i}
+                  className="flex h-6 items-center justify-center tabular-nums"
+                >
                   {d}
                 </span>
               ))}
@@ -229,7 +233,7 @@ export function ChartTooltipPanel({ anchor, instant, bounds, className, children
       data-slot="chart-tooltip"
       data-open={anchor ? "" : undefined}
       aria-hidden="true"
-      className="pointer-events-none absolute z-30 opacity-0 transition-opacity duration-[var(--duration-exit)] ease-[var(--ease-out)] data-open:opacity-100 data-open:duration-(--duration-instant)"
+      className="pointer-events-none absolute z-30 opacity-0 transition-opacity duration-[var(--duration-exit)] ease-[var(--ease-ui-out)] data-open:opacity-100 data-open:duration-(--duration-instant)"
     >
       <div
         ref={panelRef}

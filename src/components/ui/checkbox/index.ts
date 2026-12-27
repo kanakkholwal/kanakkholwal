@@ -1,2 +1,2 @@
-export { Checkbox, type CheckboxProps } from "./checkbox";
-export { type CheckboxSize, checkbox } from "./variants";
+export { type CheckboxProps, Checkbox } from "./checkbox";
+export { checkbox, type CheckboxVariant, type CheckboxSize } from "./variants";

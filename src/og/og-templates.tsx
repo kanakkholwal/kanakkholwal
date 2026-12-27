@@ -111,7 +111,7 @@ export function ProfileOgTemplate({ avatar }: { avatar?: string }) {
       mark={!avatar}
       name={SITE}
       suffix={`.${TLD.join(".")}`}
-      description={`${appConfig.displayName}, product engineer. Interfaces, tooling and the details in between.`}
+      description={appConfig.bio}
     />
   );
 }

@@ -1,22 +1,22 @@
+export { type DashTailProps, DashTail } from "./dash-tail";
+export { useDomSpring, type HighlightBandProps, HighlightBand } from "./highlight";
+export { type LoadingPulseProps, LoadingPulse, type LoadingSweepProps, LoadingSweep } from "./loading";
+export { type SeriesMarkersProps, SeriesMarkers, type TerminalMarkerProps, TerminalMarker } from "./markers";
 export {
-  hashFract,
-  highlightBounds,
-  MARKER_ENTER,
   PULSE_CLIP_PAD,
   PULSE_CYCLE,
   PULSE_PAUSE,
-  pulseClip,
-  pulseExitPlan,
-  pulseSkeleton,
-  REVEAL_DURATION,
-  type SignedSegment,
   SWEEP_CYCLE,
   SWEEP_EXIT,
-  splitAtBaseline,
+  MARKER_ENTER,
+  REVEAL_DURATION,
+  hashFract,
+  pulseSkeleton,
+  pulseClip,
+  pulseExitPlan,
   sweepStops,
+  highlightBounds,
+  type SignedSegment,
+  splitAtBaseline,
 } from "./core";
-export { DashTail, type DashTailProps } from "./dash-tail";
-export { HighlightBand, type HighlightBandProps, useDomSpring } from "./highlight";
-export { LoadingPulse, type LoadingPulseProps, LoadingSweep, type LoadingSweepProps } from "./loading";
-export { SeriesMarkers, type SeriesMarkersProps, TerminalMarker, type TerminalMarkerProps } from "./markers";
-export { type SeriesLoadingStyle, type SeriesMarkerAppearance, seriesLoading, seriesMarker } from "./variants";
+export { seriesMarker, type SeriesMarkerAppearance, seriesLoading, type SeriesLoadingStyle } from "./variants";

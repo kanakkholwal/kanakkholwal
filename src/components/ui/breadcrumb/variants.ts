@@ -11,7 +11,7 @@ export const breadcrumb = tv({
     separator: "text-muted-foreground [&>svg]:size-3.5",
     // A DropdownMenuTrigger around it sets aria-expanded while its menu is open.
     ellipsis: [
-      "grid size-7 place-items-center rounded-md text-muted-foreground transition-[color,background-color,scale] duration-(--duration-fast) ease-[var(--ease-out)]",
+      "grid size-7 place-items-center rounded-md text-muted-foreground transition-[color,background-color,scale] duration-(--duration-fast) ease-[var(--ease-ui-out)]",
       "hover:bg-foreground/[0.06] hover:text-foreground in-[[aria-expanded=true]]:bg-foreground/[0.06] in-[[aria-expanded=true]]:text-foreground",
       "in-[button:active]:scale-[var(--press-scale-icon)] motion-reduce:transition-none [&>svg]:size-4",
     ],
@@ -21,15 +21,15 @@ export const breadcrumb = tv({
       default: {},
       // The trail sits in a bar, for page headers that need it to read as one control.
       framed: {
-        list: "w-fit rounded-lg border border-border bg-card px-3 py-1",
+        list: "w-fit rounded-lg bg-card px-3 py-1",
       },
     },
     size: {
       sm: { root: "text-xs", ellipsis: "size-6 [&>svg]:size-3.5" },
-      md: { root: "text-sm" },
+      default: { root: "text-sm" },
     },
   },
-  defaultVariants: { variant: "default", size: "md" },
+  defaultVariants: { variant: "default", size: "default" },
 });
 
 export type BreadcrumbVariant = NonNullable<VariantProps<typeof breadcrumb>["variant"]>;

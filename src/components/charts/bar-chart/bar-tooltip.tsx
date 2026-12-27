@@ -5,8 +5,8 @@ import { createPortal } from "react-dom";
 import { useActivePoint } from "@/components/charts/chart/frame";
 import { ChartTooltipContent, ChartTooltipPanel } from "@/components/charts/chart/tooltip";
 import { cn } from "@/lib/cn";
-import { useBarChart } from "./bar-chart";
 import { barChart } from "./variants";
+import { useBarChart } from "./bar-chart";
 
 export interface BarTooltipProps {
   /** Panel body; defaults to `<ChartTooltipContent />`. */

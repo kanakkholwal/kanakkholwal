@@ -16,7 +16,7 @@ import {
   type TocTrack,
   thumbStyle,
 } from "./toc-core";
-import { type TableOfContentsVariant, tableOfContents } from "./variants";
+import { type TableOfContentsSize, type TableOfContentsVariant, tableOfContents } from "./variants";
 
 export type { TocItem };
 
@@ -32,6 +32,8 @@ export interface TableOfContentsProps {
   /** Scroll container holding the headings; the window when omitted. */
   root?: HTMLElement | null;
   variant?: TableOfContentsVariant;
+  /** `sm` sets 13px link text for dense side rails. */
+  size?: TableOfContentsSize;
   /** A dot that rides the rail to the edge of the headings in view. */
   indicator?: boolean;
   className?: string;
@@ -55,10 +57,11 @@ export function TableOfContents({
   onActiveChange,
   root,
   variant = "curve",
+  size = "default",
   indicator = true,
   className,
 }: TableOfContentsProps) {
-  const styles = tableOfContents({ variant, indicator });
+  const styles = tableOfContents({ variant, indicator, size });
   const curve = variant === "curve";
   const listRef = useRef<HTMLElement>(null);
   const [track, setTrack] = useState<TocTrack | null>(null);
@@ -122,9 +125,32 @@ export function TableOfContents({
 
   const range = (activeIds && rangeFromIds(items, activeIds)) ?? spied?.range ?? null;
   const thumb = track && range ? cssVars(thumbStyle(track, range, spied?.up ?? false)) : {};
+  const inRange = (index: number) => range !== null && index >= range[0] && index <= range[1];
+  if (variant === "minimap") {
+    return (
+      <nav data-slot="table-of-contents-minimap" aria-label={label} className={cn(styles.minimap(), className)}>
+        <ul className={styles.minimapList()}>
+          {items.map((item, index) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                data-depth={item.depth}
+                data-active={inRange(index) ? "" : undefined}
+                aria-current={inRange(index) ? "location" : undefined}
+                className={styles.minimapLink()}
+              >
+                <span className={styles.minimapLabel()}>{item.label}</span>
+                <span aria-hidden className={styles.minimapTick()} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    );
+  }
 
   return (
-    <nav ref={listRef} aria-label={label} className={cn(styles.root(), className)}>
+    <nav data-slot="table-of-contents" ref={listRef} aria-label={label} className={cn(styles.root(), className)}>
       {track ? (
         <div
           aria-hidden="true"
@@ -153,6 +179,7 @@ export function TableOfContents({
         return (
           <a
             key={item.id}
+            data-slot="table-of-contents-link"
             href={`#${item.id}`}
             aria-current={current ? "location" : undefined}
             className={cn(styles.link(), i === 0 && "pt-0", i === items.length - 1 && "pb-0")}

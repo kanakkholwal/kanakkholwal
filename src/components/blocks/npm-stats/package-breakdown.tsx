@@ -9,9 +9,9 @@ import {
   rangeRows,
   rangeTrend,
 } from "./core";
+import { type NpmStatsRange, type NpmStatsVariant, npmStats, packageFill } from "./variants";
 import { NpmSparkline } from "./sparkline";
 import { TrendBadge } from "./trend-badge";
-import { type NpmStatsRange, type NpmStatsVariant, npmStats, packageFill } from "./variants";
 
 export interface NpmPackageBreakdownProps extends ComponentProps<"div"> {
   packages: NpmPackage[];

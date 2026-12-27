@@ -19,7 +19,7 @@ export function Delta({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-xs tabular-nums",
+        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs tabular-nums",
         dir === "up" && "bg-success/10 text-success",
         dir === "down" && "bg-destructive/10 text-destructive",
         dir === "flat" && "bg-foreground/[0.05] text-muted-foreground",
@@ -73,5 +73,5 @@ export const Figure = ({ value, format }: { value: number; format?: (v: number) 
 );
 
 export const Note = ({ children }: { children: ReactNode }) => (
-  <span className="truncate font-mono text-muted-foreground text-xs tabular-nums">{children}</span>
+  <span className="truncate text-muted-foreground text-xs tabular-nums">{children}</span>
 );

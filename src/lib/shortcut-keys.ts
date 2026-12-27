@@ -1,3 +1,4 @@
+/** Glyphs people know from native menus, keyed by the tokens a `shortcut` string uses. */
 const GLYPHS: Record<string, string> = {
   cmd: "⌘",
   command: "⌘",

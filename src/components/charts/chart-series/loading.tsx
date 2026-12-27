@@ -4,8 +4,8 @@ import type { CurveFactory } from "d3-shape";
 import { area as d3Area } from "d3-shape";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { type ChartPhase, fadeStops, linePath } from "@/components/charts/chart/core";
-import { useCartesian } from "@/components/charts/chart/frame";
 import { CHART_EASE_CSS, type Playback, prefersReducedMotion, tween } from "@/components/charts/chart/motion";
+import { useCartesian } from "@/components/charts/chart/frame";
 import { cn } from "@/lib/cn";
 import {
   PULSE_CLIP_PAD,

@@ -1,9 +1,9 @@
 import { fileURLToPath } from "node:url";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { docvia } from "@docvia/build/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import mdx from "fumadocs-mdx/vite";
 import { defineConfig } from "vite";
 
 const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -19,31 +19,39 @@ const LATE_DEPS = [
   "@base-ui/react/switch",
   "@base-ui/react/tabs",
   "@unpic/react/base",
-  "fumadocs-core/toc",
   "unpic",
 ];
 
 export default defineConfig({
   resolve: {
     tsconfigPaths: true,
-    // Explicit too: tsconfigPaths only covers files tsconfig includes, and .mdx imports `@/` components.
+    // Explicit too: tsconfigPaths only covers files tsconfig includes.
     alias: [
       { find: /^@\//, replacement: root("./src/") },
       { find: /^~\//, replacement: root("./src/") },
       { find: /^root\//, replacement: root("./") },
     ],
   },
-  // These are only imported from .mdx content, which Vite's dep scanner can't read. Left undeclared, dev finds
-  // them mid-session, re-bundles and reloads, and any in-flight lazy import() fails.
-  optimizeDeps: { include: ["mermaid", ...LATE_DEPS] },
+  // Mermaid loads lazily from post bodies, so the startup scan misses it. Left undeclared, dev finds it
+  // mid-session, re-bundles and reloads, and any in-flight lazy import() fails.
+  optimizeDeps: { include: ["mermaid", "@docvia/core/react/client", ...LATE_DEPS] },
   environments: {
     ssr: {
       optimizeDeps: {
-        include: ["fumadocs-ui/components/github-info", "fumadocs-ui/components/tabs", ...LATE_DEPS],
-        // Client-only (see components/mdx/mermaid.tsx); never loaded in the Worker.
+        // docvia() only adds its runtime to the client's optimizeDeps, so the Worker found it late and loaded a
+        // second React. The source modules are what its generated collection code imports.
+        include: [
+          "@docvia/core/react",
+          "@docvia/core/source",
+          "@docvia/core/source/internal",
+          "@docvia/core/source/macro-runtime",
+          "@docvia/search",
+          ...LATE_DEPS,
+        ],
+        // Client-only (see components/prose/mermaid.tsx); never loaded in the Worker.
         exclude: ["mermaid"],
       },
     },
   },
-  plugins: [mdx(), tailwindcss(), cloudflare({ viteEnvironment: { name: "ssr" } }), tanstackStart(), viteReact()],
+  plugins: [docvia(), tailwindcss(), cloudflare({ viteEnvironment: { name: "ssr" } }), tanstackStart(), viteReact()],
 });

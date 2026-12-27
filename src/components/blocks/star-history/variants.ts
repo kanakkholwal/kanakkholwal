@@ -5,7 +5,7 @@ export const starHistory = tv({
     root: "flex min-w-0 flex-col",
     head: "flex flex-wrap items-start justify-between gap-x-8 gap-y-4 px-6 pt-6 md:px-8 md:pt-8",
     repo: "flex min-w-0 items-center gap-1.5 font-medium text-muted-foreground text-xs",
-    repoName: "truncate font-mono",
+    repoName: "truncate",
     repoIcon: "size-3.5 shrink-0 text-warning-strong",
     hero: "mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1",
     heroValue: "font-heading font-semibold text-5xl text-foreground tabular-nums tracking-tight",
@@ -21,7 +21,7 @@ export const starHistory = tv({
     chart: "min-w-0 px-5 pt-4 pb-6 md:px-7",
     panel: "card-fade-up mt-0 min-w-0 outline-none",
     // A 1px gap over a border-coloured grid draws every divider, with no doubled edges.
-    counts: "grid grid-cols-3 gap-px border-border border-t bg-border",
+    counts: "grid grid-cols-3 gap-px border-border/60 border-t bg-border",
     count: "flex min-w-0 flex-col gap-1 bg-background px-6 py-5 md:px-8",
     countValue: "truncate font-heading font-semibold text-foreground text-xl tabular-nums tracking-tight",
     countLabel: "text-muted-foreground text-xs",
@@ -32,9 +32,9 @@ export const starHistory = tv({
      * `compact`: the total, two facts and the chart for a sidebar. `minimal`: no chrome.
      */
     variant: {
-      default: { root: "rounded-2xl border border-border bg-background" },
+      default: { root: "rounded-2xl bg-card" },
       compact: {
-        root: "rounded-2xl border border-border bg-background",
+        root: "rounded-2xl bg-card",
         head: "px-5 pt-5 md:px-5 md:pt-5",
         heroValue: "text-4xl",
         facts: "mt-4 px-5 md:px-5 [&>*:nth-child(n+3)]:hidden",
@@ -44,15 +44,15 @@ export const starHistory = tv({
       },
       minimal: {
         head: "px-0 pt-0 md:px-0 md:pt-0",
-        heroValue: "font-medium font-mono text-4xl tracking-tighter",
+        heroValue: "font-medium text-4xl tracking-tight tabular-nums",
         facts: "px-0 md:px-0",
-        factLabel: "font-mono uppercase tracking-widest",
-        factValue: "font-mono",
+        factLabel: "",
+        factValue: "tabular-nums",
         chart: "px-0 md:px-0",
         counts: "flex flex-wrap gap-x-8 gap-y-2 border-dashed bg-transparent pt-4",
         count: "flex-row items-baseline gap-2 bg-transparent p-0 md:p-0",
-        countValue: "font-medium font-mono text-sm tracking-normal",
-        countLabel: "font-mono",
+        countValue: "font-medium text-sm tracking-normal",
+        countLabel: "",
       },
     },
     /** What the chart draws: the running total, or stars gained per bucket. */

@@ -16,7 +16,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { useChart } from "./chart";
 import {
   type ActivePoint,
   announceRows,
@@ -40,6 +39,8 @@ import {
   type TooltipRow,
   toDate,
 } from "./core";
+import { CHART_DURATION, type Playback, tween } from "./motion";
+import { useChart } from "./chart";
 import {
   ActivePointProvider,
   type CartesianContextValue,
@@ -47,7 +48,6 @@ import {
   ChartFrame,
   type TickScale,
 } from "./frame";
-import { CHART_DURATION, type Playback, tween } from "./motion";
 
 /** Room around the reveal clip so round caps and dots at the plot edge are not cut. */
 const CLIP_PAD = 8;
@@ -179,11 +179,13 @@ export function useAnimatedDomain(
     [animate],
   );
   useEffect(() => () => playback.current?.stop(), []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: advance, move, target left out on purpose, the listed values decide when it runs.
   useEffect(() => {
     if (phase === "gridTweenReady") move(target, () => advance("done"));
     else if (phase === "gridTweenLoading") move(LOADING_DOMAIN, () => advance("done"));
     // Only the phase change starts a lifecycle tween; target changes are handled below.
   }, [phase]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: move, phase left out on purpose, the listed values decide when it runs.
   useEffect(() => {
     if (phase === "ready") move(target);
     else if (phase === "revealing") {

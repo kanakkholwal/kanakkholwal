@@ -42,7 +42,7 @@ export function ProjectGrid({ projects, className }: { projects: ProjectType[]; 
                 <Meta className="shrink-0">{p.dates}</Meta>
               </span>
               <span className="line-clamp-2 text-muted-foreground text-sm text-pretty">{p.description}</span>
-              <span className="mt-auto truncate pt-1 font-mono text-muted-foreground/80 text-xs">
+              <span className="mt-auto truncate pt-1 text-muted-foreground/80 text-xs">
                 {p.technologies.slice(0, 4).join(" / ")}
               </span>
             </span>

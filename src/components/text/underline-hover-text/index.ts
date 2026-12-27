@@ -1,7 +1,7 @@
-export { UnderlineHoverText, type UnderlineHoverTextProps } from "./underline-hover-text";
+export { type UnderlineHoverTextProps, UnderlineHoverText } from "./underline-hover-text";
 export {
+  underlineHoverText,
+  type UnderlineHoverTextVariant,
   type UnderlineHoverTextTone,
   type UnderlineHoverTextTrigger,
-  type UnderlineHoverTextVariant,
-  underlineHoverText,
 } from "./variants";

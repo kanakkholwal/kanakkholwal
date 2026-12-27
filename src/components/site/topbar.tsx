@@ -24,7 +24,7 @@ export function TopBar() {
       className="sticky top-0 z-30 hidden h-16 items-center justify-between gap-4 border-border border-b border-dashed bg-background/85 px-10 backdrop-blur-md lg:flex"
       style={{ "--vt-name": "site-topbar" } as CSSProperties}
     >
-      <nav aria-label="Breadcrumb" className="min-w-0 font-mono text-muted-foreground text-xs">
+      <nav aria-label="Breadcrumb" className="min-w-0 text-muted-foreground text-xs">
         <ol className="flex items-center gap-1.5">
           <li>
             <Link href="/" className="transition-colors hoverable:text-foreground">
@@ -80,10 +80,10 @@ function SearchButton() {
       <IconRoll name="search" className="size-4" />
       <RollText text="Search" groupHover size="sm" className="cursor-[inherit]" />
       <span className="flex items-center gap-1" aria-hidden>
-        <kbd className={cn(shortcutCap({ size: "md" }))} suppressHydrationWarning>
+        <kbd className={cn(shortcutCap({ size: "default" }))} suppressHydrationWarning>
           {mod}
         </kbd>
-        <kbd className={cn(shortcutCap({ size: "md" }))}>K</kbd>
+        <kbd className={cn(shortcutCap({ size: "default" }))}>K</kbd>
       </span>
     </button>
   );

@@ -1,2 +1,2 @@
-export { Spinner, type SpinnerProps } from "./spinner";
-export { type SpinnerSize, spinnerIcon } from "./variants";
+export { type SpinnerProps, Spinner } from "./spinner";
+export { spinnerIcon, type SpinnerSize } from "./variants";

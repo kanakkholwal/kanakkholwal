@@ -1,22 +1,22 @@
+export { type GithubCalendarProps, GithubCalendar } from "./github-calendar";
 export {
-  buildGrid,
-  GITHUB_CALENDAR_LABELS,
-  type GithubCalendarCell,
-  type GithubCalendarDay,
-  type GithubCalendarGrid,
-  type GithubCalendarLabels,
   type GithubCalendarLevel,
+  type GithubCalendarDay,
+  type GithubCalendarLabels,
+  GITHUB_CALENDAR_LABELS,
   type GithubCalendarWeekStart,
+  type GithubCalendarCell,
+  type GithubCalendarGrid,
   levelOf,
+  buildGrid,
   moveIndex,
 } from "./calendar";
-export { GithubCalendar, type GithubCalendarProps } from "./github-calendar";
 export {
+  githubCalendar,
+  type GithubCalendarVariant,
   type GithubCalendarShape,
   type GithubCalendarSize,
   type GithubCalendarTone,
-  type GithubCalendarVariant,
-  githubCalendar,
-  TONE_FILL,
   WEEK_TRACK,
+  TONE_FILL,
 } from "./variants";

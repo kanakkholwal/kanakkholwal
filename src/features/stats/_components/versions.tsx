@@ -39,12 +39,12 @@ export function Versions({ data }: { data: VersionData }) {
     <Well>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Select value={pkg} onValueChange={(v) => set({ pkg: v as PkgOption })} items={pkgItems}>
-          <SelectTrigger variant="ghost" size="sm" className="-ml-2.5 font-mono text-foreground">
+          <SelectTrigger variant="ghost" size="sm" className="-ml-2.5 text-foreground">
             <SelectValue />
           </SelectTrigger>
           <SelectContent size="sm" align="start">
             {pkgItems.map((p) => (
-              <SelectItem key={p.value} value={p.value} className="font-mono">
+              <SelectItem key={p.value} value={p.value}>
                 {p.label}
               </SelectItem>
             ))}

@@ -1,40 +1,26 @@
-import type { InferPageType } from "fumadocs-core/source";
+import type { TocItem } from "@docvia/core/source/macro";
 import type { source as projectSource } from "./project.source";
 import type { source as docsSource } from "./source";
 import type { source as workSource } from "./work.source";
 
-// Fields that hold MDX components, ASTs or methods; they cannot cross the server/client boundary.
-type NonSerializable =
-  | "body"
-  | "toc"
-  | "structuredData"
-  | "_exports"
-  | "getText"
-  | "getMDAST"
-  | "info"
-  | "extractedReferences";
+type DataOf<S extends { getPages(): { data: object }[] }> = Omit<ReturnType<S["getPages"]>[number]["data"], "load">;
 
-/** Frontmatter plus `path`, the key into `fumadocs-mdx:collections/browser`. */
-export type ContentMeta<T> = Omit<T, NonSerializable> & { path: string };
+/** Frontmatter plus `path`; `load()` stays on the server. */
+export type ContentMeta<T> = T & { path: string };
 
-export type ProjectType = ContentMeta<InferPageType<typeof projectSource>["data"]>;
-export type WorkExperienceType = ContentMeta<InferPageType<typeof workSource>["data"]>;
-export type DocMeta = ContentMeta<InferPageType<typeof docsSource>["data"]> & {
-  slugs: string[];
-  url: string;
-};
+export type ProjectType = ContentMeta<DataOf<typeof projectSource>>;
+export type WorkExperienceType = ContentMeta<DataOf<typeof workSource>>;
+export type DocMeta = ContentMeta<DataOf<typeof docsSource>> & { slugs: string[]; url: string };
+export type { TocItem };
 
-export function toMeta<T extends object>(page: { data: T; path: string }): ContentMeta<T> {
-  const {
-    body: _body,
-    toc: _toc,
-    structuredData: _structuredData,
-    _exports,
-    getText: _getText,
-    getMDAST: _getMDAST,
-    info: _info,
-    extractedReferences: _extractedReferences,
-    ...rest
-  } = page.data as Record<string, unknown>;
-  return { ...rest, path: page.path } as ContentMeta<T>;
+export function toMeta<T extends object>(page: { data: T & { load?: unknown }; path: string }) {
+  const { load: _load, ...rest } = page.data;
+  return { ...rest, path: page.path } as ContentMeta<Omit<T, "load">>;
 }
+
+type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
+
+/** A docvia `RenderOutput`, typed as JSON so server functions can return it; `Prose` reads it back. */
+export type CompiledBody = { readonly kind: string } & { [key: string]: Json };
+
+export const toBody = (content: unknown) => content as CompiledBody;

@@ -12,8 +12,8 @@ import {
   useMemo,
   useState,
 } from "react";
-import { Toggle } from "@/components/ui/toggle/toggle";
 import { cn } from "@/lib/cn";
+import { Toggle } from "@/components/ui/toggle/toggle";
 import { chartStyleCss, createFormatters, type Formatters, seriesColor } from "./core";
 import { type ChartAspect, type ChartLegendAlign, chart, chartLegend } from "./variants";
 
@@ -118,6 +118,7 @@ export function ChartContainer({
 export function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
   const css = chartStyleCss(id, config);
   if (!css) return null;
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: built from the config's colours, not user HTML.
   return <style dangerouslySetInnerHTML={{ __html: css }} />;
 }
 

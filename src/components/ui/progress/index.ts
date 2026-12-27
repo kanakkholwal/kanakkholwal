@@ -1,9 +1,9 @@
-export { Progress, type ProgressProps } from "./progress";
+export { type ProgressProps, Progress } from "./progress";
 export {
-  PROGRESS_RING,
+  progress,
   type ProgressSize,
   type ProgressTone,
   type ProgressVariant,
-  progress,
+  PROGRESS_RING,
   progressPercent,
 } from "./variants";

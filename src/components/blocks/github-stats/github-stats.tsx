@@ -1,17 +1,16 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
-import { Icon, type IconType } from "@/components/icons";
-import { GithubCalendar } from "@/components/blocks/github-calendar/github-calendar";
-import { Bar, BarChart, BarTooltip, BarXAxis, BarYAxis } from "@/components/charts/bar-chart";
-import { ChartContainer, ChartTooltipContent } from "@/components/charts/chart";
-import { RollingDigits } from "@/components/text/rolling-digits/rolling-digits";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar/index";
 import { Badge } from "@/components/ui/badge/badge";
+import { Bar, BarChart, BarTooltip, BarXAxis, BarYAxis } from "@/components/charts/bar-chart/index";
+import { ChartContainer, ChartTooltipContent } from "@/components/charts/chart/index";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty/empty";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs/tabs";
+import { GithubCalendar } from "@/components/blocks/github-calendar/index";
 import { cn } from "@/lib/cn";
+import { RollingDigits } from "@/components/text/rolling-digits/rolling-digits";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select/index";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs/index";
 import {
   contributionInsights,
   contributionYears,
@@ -50,22 +49,6 @@ export interface GithubStatsProps {
 }
 
 const REPO_LIMIT = 5;
-
-const COUNT_ICON: Record<(typeof GITHUB_COUNT_KEYS)[number], IconType> = {
-  followers: "users-group",
-  stars: "star",
-  repos: "folder",
-  forks: "git-fork",
-};
-
-const MIX_ICON = {
-  commits: "git-commit",
-  pullRequests: "git-pull-request",
-  codeReviews: "eye",
-  issues: "flag",
-} as const;
-
-const Lead = ({ name }: { name: IconType }) => <Icon name={name} className="mr-1.5 inline size-3.5 align-[-0.15em]" />;
 
 /** A year on GitHub: the total and its trend, the facts behind it, the calendar, and where it went. */
 export function GithubStats({
@@ -130,7 +113,7 @@ export function GithubStats({
                   value={total}
                   format={(value) => formatCount(Math.round(value), locale)}
                   durationMs={900}
-                  size="md"
+                  size="default"
                   className={cn("font-bold text-foreground", styles.heroValue())}
                 />
               ) : (
@@ -170,7 +153,7 @@ export function GithubStats({
                 </SelectTrigger>
                 <SelectContent>
                   {years.map((y) => (
-                    <SelectItem key={y} value={y} className="font-mono text-xs">
+                    <SelectItem key={y} value={y} className="text-xs tabular-nums">
                       {y}
                     </SelectItem>
                   ))}
@@ -181,23 +164,23 @@ export function GithubStats({
         </header>
 
         <dl className={styles.insights()}>
-          <Fact icon="fire" label={labels.longestStreak} styles={styles}>
+          <Fact label={labels.longestStreak} styles={styles}>
             {labels.dayCount(facts.longestStreak)}
           </Fact>
-          <Fact icon="pulse" label={labels.currentStreak} styles={styles}>
+          <Fact label={labels.currentStreak} styles={styles}>
             {labels.dayCount(facts.currentStreak)}
           </Fact>
-          <Fact icon="trophy" label={labels.bestDay} styles={styles}>
+          <Fact label={labels.bestDay} styles={styles}>
             {facts.best ? (
               <>
                 {formatCount(facts.best.count, locale)}{" "}
                 <span className={styles.insightNote()}>{formatDay(facts.best.date, locale)}</span>
               </>
             ) : (
-              "–"
+              "-"
             )}
           </Fact>
-          <Fact icon="calendar" label={labels.activeDays} styles={styles}>
+          <Fact label={labels.activeDays} styles={styles}>
             {formatCount(facts.activeDays, locale)} <span className={styles.insightNote()}>/ {days.length}</span>
           </Fact>
         </dl>
@@ -222,10 +205,7 @@ export function GithubStats({
       <dl className={styles.counts()}>
         {GITHUB_COUNT_KEYS.map((key) => (
           <div key={key} className={styles.count()}>
-            <dt className={styles.countLabel()}>
-              <Lead name={COUNT_ICON[key]} />
-              {labels[key]}
-            </dt>
+            <dt className={styles.countLabel()}>{labels[key]}</dt>
             <dd className="order-first">
               {layout.animate ? (
                 <RollingDigits
@@ -233,7 +213,7 @@ export function GithubStats({
                   value={data.counts[key]}
                   format={(value) => formatCount(Math.round(value), locale)}
                   durationMs={1200}
-                  size="md"
+                  size="default"
                   className={cn("font-bold text-foreground", styles.countValue())}
                 />
               ) : (
@@ -256,23 +236,10 @@ export function GithubStats({
 
 type Styles = ReturnType<typeof githubStats>;
 
-function Fact({
-  icon,
-  label,
-  styles,
-  children,
-}: {
-  icon: IconType;
-  label: string;
-  styles: Styles;
-  children: ReactNode;
-}) {
+function Fact({ label, styles, children }: { label: string; styles: Styles; children: ReactNode }) {
   return (
     <div className={styles.insight()}>
-      <dt className={styles.insightLabel()}>
-        <Lead name={icon} />
-        {label}
-      </dt>
+      <dt className={styles.insightLabel()}>{label}</dt>
       <dd className={styles.insightValue()}>{children}</dd>
     </div>
   );
@@ -294,10 +261,7 @@ function Mix({
   const shares = mixShares(data.mix);
   return (
     <section className={styles.mix()}>
-      <h3 className={styles.sectionTitle()}>
-        <Lead name="pie-chart" />
-        {labels.mixTitle}
-      </h3>
+      <h3 className={styles.sectionTitle()}>{labels.mixTitle}</h3>
       <div className={styles.mixBar()} aria-hidden="true">
         {shares.map(({ key, share }) =>
           share > 0 ? (
@@ -313,10 +277,7 @@ function Mix({
         {shares.map(({ key, share }) => (
           <li key={key} className={styles.mixItem()}>
             <span aria-hidden="true" className={styles.mixSwatch()} style={{ background: GITHUB_MIX_FILL[key] }} />
-            <span className={styles.mixLabel()}>
-              <Lead name={MIX_ICON[key]} />
-              {labels[key]}
-            </span>
+            <span className={styles.mixLabel()}>{labels[key]}</span>
             <span className={styles.mixValue()}>{formatPercent(share, locale)}</span>
           </li>
         ))}
@@ -330,10 +291,7 @@ function Where({ data, labels, styles }: { data: GithubStatsData; labels: Github
   const hidden = repositories.length - REPO_LIMIT;
   return (
     <section className={styles.where()}>
-      <h3 className={styles.sectionTitle()}>
-        <Lead name="git-branch" />
-        {labels.contributedTo}
-      </h3>
+      <h3 className={styles.sectionTitle()}>{labels.contributedTo}</h3>
       <ul className={styles.repoList()}>
         {repositories.slice(0, REPO_LIMIT).map((repo) => (
           <li key={repo.url} className="min-w-0">

@@ -1,2 +1,2 @@
-export { Input, type InputProps } from "./input";
-export { type InputSize, input } from "./variants";
+export { type InputProps, Input } from "./input";
+export { input, type InputSize, type InputVariant } from "./variants";

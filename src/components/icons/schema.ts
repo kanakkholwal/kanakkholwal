@@ -17,7 +17,7 @@ export const ICON_ALIASES = {
 
 export type IconType = keyof typeof ICONS | keyof typeof ICON_ALIASES;
 
-// Imported by source.config.ts, which loads outside Vite: relative imports only.
+// Imported by lib/content.schema.ts, which docvia may load outside Vite: relative imports only.
 export const iconZodSchema = z.enum([
   ...(Object.keys(ICONS) as (keyof typeof ICONS)[]),
   ...(Object.keys(ICON_ALIASES) as (keyof typeof ICON_ALIASES)[]),

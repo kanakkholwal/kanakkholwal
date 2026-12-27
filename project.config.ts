@@ -5,6 +5,7 @@ const appConfig = {
   role: "Product Engineer",
   avatar: "https://github.com/kanakkholwal.png",
   location: "India",
+  bio: "Product engineer building dev tools and agentic apps.",
   description:
     "Product engineer in India. I build products end to end, from Baby UI and Recast to GlyphTeX and Docvia. Open to founding engineer roles.",
   summary: `I thrive on solving complex problems and building impactful products. From developing scalable architectures to integrating AI solutions, my goal is to create software that makes a real difference. Always eager to learn, contribute to open source, and collaborate with like-minded developers. Check out my work below, and feel free to reach out.`,

@@ -1,20 +1,19 @@
+export { type StarHistoryProps, StarHistory, StarIcon } from "./star-history";
 export {
-  averagePerDay,
-  bestDay,
-  currentStars,
-  dailyGains,
-  firstStarDate,
-  formatDate,
-  gainSeries,
-  lastStarDate,
-  recentGain,
-  STAR_HISTORY_LABELS,
-  STAR_MILESTONES,
   type StarDatum,
   type StarHistoryData,
   type StarHistoryLabels,
+  STAR_HISTORY_LABELS,
+  STAR_MILESTONES,
+  dailyGains,
+  gainSeries,
+  firstStarDate,
+  lastStarDate,
+  currentStars,
+  averagePerDay,
+  recentGain,
+  bestDay,
   type StarMilestones,
   starMilestones,
 } from "./core";
-export { StarHistory, type StarHistoryProps, StarIcon } from "./star-history";
-export { STAR_HISTORY_LAYOUT, type StarHistoryMode, type StarHistoryVariant, starHistory } from "./variants";
+export { starHistory, type StarHistoryVariant, type StarHistoryMode, STAR_HISTORY_LAYOUT } from "./variants";

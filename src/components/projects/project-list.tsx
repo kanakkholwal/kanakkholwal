@@ -76,7 +76,7 @@ export function ProjectList({ projects, className }: { projects: ProjectType[]; 
                 <Meta className="shrink-0">{p.dates}</Meta>
               </span>
               <span className="line-clamp-2 text-muted-foreground text-sm text-pretty">{p.description}</span>
-              <span className="mt-0.5 truncate font-mono text-muted-foreground/80 text-xs">
+              <span className="mt-0.5 truncate text-muted-foreground/80 text-xs">
                 {p.technologies.slice(0, 5).join(" / ")}
               </span>
             </Link>

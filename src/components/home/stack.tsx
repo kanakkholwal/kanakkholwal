@@ -29,7 +29,7 @@ export function Stack() {
               <div className="flex items-center gap-2.5">
                 <IconChip name={icon} />
                 <p className="font-medium text-sm">{title}</p>
-                <span className="font-mono text-muted-foreground text-xs tabular-nums">{tools.length}</span>
+                <span className="text-muted-foreground text-xs tabular-nums">{tools.length}</span>
               </div>
               <TechList>
                 {tools.map((slug) => (

@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Suspense } from "react";
-import { ProseSkeleton } from "@/components/site/skeletons";
-import { projectBody } from "@/lib/content";
+import { Prose } from "@/components/prose/prose";
 import ProjectPageClient from "~/features/projects/detail/client";
 import { OG_VERSION } from "~/og/version";
 import { getProjectPage } from "~/server/content";
@@ -9,11 +7,7 @@ import { seo } from "~/utils/seo";
 import { breadcrumbs, projectLd } from "~/utils/structured-data";
 
 export const Route = createFileRoute("/_pages/projects/$slug")({
-  loader: async ({ params }) => {
-    const data = await getProjectPage({ data: params.slug });
-    await projectBody.preload(data.project.path);
-    return data;
-  },
+  loader: ({ params }) => getProjectPage({ data: params.slug }),
   staleTime: 60 * 60_000,
   head: ({ loaderData }) => {
     if (!loaderData) return {};
@@ -38,10 +32,10 @@ export const Route = createFileRoute("/_pages/projects/$slug")({
 });
 
 function ProjectPage() {
-  const { project, analytics } = Route.useLoaderData();
+  const { project, content, analytics } = Route.useLoaderData();
   return (
     <ProjectPageClient project={project} analytics={analytics}>
-      <Suspense fallback={<ProseSkeleton />}>{projectBody.useContent(project.path)}</Suspense>
+      <Prose nodes={content} />
     </ProjectPageClient>
   );
 }

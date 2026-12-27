@@ -1,10 +1,10 @@
 export {
   Breadcrumb,
-  BreadcrumbEllipsis,
+  BreadcrumbList,
   BreadcrumbItem,
   BreadcrumbLink,
-  BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
+  BreadcrumbEllipsis,
 } from "./breadcrumb";
-export { type BreadcrumbSize, type BreadcrumbVariant, breadcrumb } from "./variants";
+export { breadcrumb, type BreadcrumbVariant, type BreadcrumbSize } from "./variants";

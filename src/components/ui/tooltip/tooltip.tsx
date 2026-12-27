@@ -1,9 +1,9 @@
 "use client";
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
-import { type ComponentProps, createContext, type ReactNode, useContext } from "react";
-import { ANCHORED } from "@/lib/anchor";
+import { type ComponentProps, createContext, isValidElement, type ReactNode, useContext } from "react";
 import { cn } from "@/lib/cn";
+import { ANCHORED } from "@/lib/anchor";
 
 export function TooltipProvider(props: ComponentProps<typeof TooltipPrimitive.Provider>) {
   return <TooltipPrimitive.Provider {...props} />;
@@ -26,14 +26,17 @@ export function Tooltip({
   );
 }
 
-export function TooltipTrigger({ className, ...props }: ComponentProps<typeof TooltipPrimitive.Trigger>) {
+export function TooltipTrigger({ className, render, ...props }: ComponentProps<typeof TooltipPrimitive.Trigger>) {
   const delay = useContext(DelayCtx);
+  // Base UI joins a render element's class after ours without merging, so `grid` lost to `inline-flex`.
+  const rendered = isValidElement<{ className?: string }>(render) ? render.props.className : undefined;
 
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
       delay={delay}
-      className={cn("inline-flex", className)}
+      render={render}
+      className={cn("inline-flex", className, rendered)}
       {...props}
     />
   );
@@ -61,7 +64,7 @@ export function TooltipContent({
           data-slot="tooltip-content"
           className={cn(
             ANCHORED,
-            "static z-50 rounded-md bg-popover px-2 py-1 text-foreground text-xs shadow-(--overlay-shadow)",
+            "static z-50 rounded-md bg-popover px-2 py-1 text-popover-foreground text-xs shadow-(--overlay-shadow)",
             "data-[open]:pointer-events-none",
             className,
           )}

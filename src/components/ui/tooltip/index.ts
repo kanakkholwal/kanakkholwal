@@ -1,1 +1,1 @@
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
+export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "./tooltip";

@@ -47,12 +47,12 @@ export function Stars({ data }: { data: Record<string, GitHubStarHistory> }) {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
         <Select value={active} onValueChange={(v) => set({ repo: v })} items={repoItems}>
-          <SelectTrigger variant="ghost" size="sm" className="-ml-2.5 font-mono text-foreground">
+          <SelectTrigger variant="ghost" size="sm" className="-ml-2.5 text-foreground">
             <SelectValue />
           </SelectTrigger>
           <SelectContent size="sm" align="start">
             {repoItems.map((r) => (
-              <SelectItem key={r.value} value={r.value} className="font-mono">
+              <SelectItem key={r.value} value={r.value}>
                 {r.label}
               </SelectItem>
             ))}

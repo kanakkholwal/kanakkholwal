@@ -1,2 +1,2 @@
-export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card";
-export { type CardVariant, cardFrame } from "./variants";
+export { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "./card";
+export { cardFrame, type CardVariant } from "./variants";

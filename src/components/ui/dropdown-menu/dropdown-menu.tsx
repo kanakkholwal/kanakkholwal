@@ -2,9 +2,9 @@
 
 import { Menu } from "@base-ui/react/menu";
 import type { ComponentProps } from "react";
-import { ANCHORED } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
-import { type MenuItemVariant, menu } from "@/lib/menu";
+import { type MenuContentSize, type MenuItemVariant, menu } from "@/lib/menu";
+import { ANCHORED } from "@/lib/anchor";
 
 export const DropdownMenu = Menu.Root;
 export const DropdownMenuSub = Menu.SubmenuRoot;
@@ -25,9 +25,12 @@ export function DropdownMenuContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  size = "default",
   ...props
 }: ComponentProps<typeof Menu.Popup> &
-  Pick<ComponentProps<typeof Menu.Positioner>, "align" | "alignOffset" | "side" | "sideOffset">) {
+  Pick<ComponentProps<typeof Menu.Positioner>, "align" | "alignOffset" | "side" | "sideOffset"> & {
+    size?: MenuContentSize;
+  }) {
   return (
     <Menu.Portal>
       <Menu.Positioner
@@ -39,7 +42,8 @@ export function DropdownMenuContent({
       >
         <Menu.Popup
           data-slot="dropdown-menu-content"
-          className={cn(ANCHORED, "static", menu().surface(), className)}
+          data-size={size}
+          className={cn(ANCHORED, "static", menu({ size }).surface(), className)}
           {...props}
         />
       </Menu.Positioner>
@@ -104,7 +108,7 @@ export function DropdownMenuLabel({ className, inset = false, ...props }: Compon
     <div
       data-slot="dropdown-menu-label"
       data-inset={inset || undefined}
-      className={cn("px-2.5 py-1.5 font-medium text-muted-foreground text-xs data-[inset]:pl-8", className)}
+      className={cn("px-2 py-1.5 font-medium text-muted-foreground text-xs data-[inset]:pl-8", className)}
       {...props}
     />
   );
@@ -114,7 +118,7 @@ export function DropdownMenuSeparator({ className, ...props }: ComponentProps<ty
   return (
     <Menu.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("-mx-1 my-1 border-border", className)}
+      className={cn("-mx-1 my-1 h-[0.5px] bg-foreground/[0.06] dark:bg-foreground/[0.08]", className)}
       {...props}
     />
   );
@@ -155,9 +159,12 @@ export function DropdownMenuSubContent({
   alignOffset = -3,
   side = "right",
   sideOffset = 0,
+  size = "default",
   ...props
 }: ComponentProps<typeof Menu.Popup> &
-  Pick<ComponentProps<typeof Menu.Positioner>, "align" | "alignOffset" | "side" | "sideOffset">) {
+  Pick<ComponentProps<typeof Menu.Positioner>, "align" | "alignOffset" | "side" | "sideOffset"> & {
+    size?: MenuContentSize;
+  }) {
   return (
     <Menu.Portal>
       <Menu.Positioner
@@ -169,7 +176,8 @@ export function DropdownMenuSubContent({
       >
         <Menu.Popup
           data-slot="dropdown-menu-sub-content"
-          className={cn(ANCHORED, "static", menu().surface(), "min-w-40", className)}
+          data-size={size}
+          className={cn(ANCHORED, "static min-w-40", menu({ size }).surface(), className)}
           {...props}
         />
       </Menu.Positioner>

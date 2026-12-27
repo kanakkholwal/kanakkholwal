@@ -10,7 +10,7 @@ export const githubCalendar = tv({
     grid: "grid w-max",
     month: "w-0 overflow-visible whitespace-nowrap pb-1.5 text-xs text-muted-foreground leading-none",
     weekday: "self-center pr-2 text-xs text-muted-foreground leading-none",
-    cell: "github-calendar-cell relative block bg-[var(--cell)] outline-none transition-[scale,box-shadow,background-color] duration-(--duration-base) ease-[var(--ease-out)] hover:z-10 hover:scale-125 motion-reduce:hover:scale-100 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring data-[active]:z-10 data-[active]:ring-2 data-[active]:ring-foreground/70 motion-reduce:transition-none",
+    cell: "github-calendar-cell relative block bg-[var(--cell)] outline-none transition-[scale,box-shadow,background-color] duration-(--duration-base) ease-[var(--ease-ui-out)] hover:z-10 hover:scale-125 motion-reduce:hover:scale-100 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring data-[active]:z-10 data-[active]:ring-2 data-[active]:ring-foreground/70 motion-reduce:transition-none",
     legend: "flex items-center justify-end gap-1 text-muted-foreground text-xs",
     swatch: "block bg-[var(--cell)]",
     tip: "flex items-baseline gap-1 whitespace-nowrap",
@@ -32,7 +32,7 @@ export const githubCalendar = tv({
     },
     size: {
       sm: { cell: "size-2.5", swatch: "size-2.5", grid: "gap-[2px]" },
-      md: { cell: "size-3", swatch: "size-3", grid: "gap-[3px]" },
+      default: { cell: "size-3", swatch: "size-3", grid: "gap-[3px]" },
       lg: { cell: "size-4", swatch: "size-4", grid: "gap-1" },
       // Cells share the width; below 10px they hold and the grid scrolls instead.
       fluid: { cell: "aspect-square w-full", swatch: "size-3", grid: "w-full gap-[3px]" },
@@ -43,7 +43,12 @@ export const githubCalendar = tv({
       success: {},
     },
   },
-  defaultVariants: { variant: "default", shape: "rounded", size: "md", tone: "scale" },
+  defaultVariants: {
+    variant: "default",
+    shape: "rounded",
+    size: "default",
+    tone: "scale",
+  },
 });
 
 export type GithubCalendarVariant = NonNullable<VariantProps<typeof githubCalendar>["variant"]>;
@@ -54,7 +59,7 @@ export type GithubCalendarTone = NonNullable<VariantProps<typeof githubCalendar>
 /** Week column track per size; only `fluid` stretches. */
 export const WEEK_TRACK: Record<GithubCalendarSize, string> = {
   sm: "auto",
-  md: "auto",
+  default: "auto",
   lg: "auto",
   fluid: "minmax(0.625rem, 1fr)",
 };

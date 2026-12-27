@@ -3,8 +3,6 @@
 import { useId, useRef } from "react";
 import { cn } from "@/lib/cn";
 import type { ChartPhase } from "./core";
-import { useCartesian } from "./frame";
-import { usePlot } from "./time-series";
 import {
   type ChartBackgroundVariant,
   type ChartReferenceTone,
@@ -13,6 +11,8 @@ import {
   chartReferenceArea,
   chartSelection,
 } from "./variants";
+import { useCartesian } from "./frame";
+import { usePlot } from "./time-series";
 
 /** Bands show from the grid retween on, so they settle with the series. */
 const bandVisible = (phase: ChartPhase) => phase === "ready" || phase === "revealing" || phase === "gridTweenReady";

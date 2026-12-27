@@ -1,31 +1,31 @@
+export { type NpmStatsProps, NpmStats } from "./npm-stats";
+export { type NpmDownloadsChartProps, NpmDownloadsChart } from "./downloads-chart";
+export { type NpmPackageBreakdownProps, NpmPackageBreakdown } from "./package-breakdown";
+export { type NpmSparklineProps, NpmSparkline } from "./sparkline";
+export { type TrendBadgeProps, TrendBadge } from "./trend-badge";
 export {
-  combineTotals,
-  formatCompact,
-  formatDayTick,
-  formatShare,
-  formatWeekday,
-  formatWeekTick,
-  isoWeekday,
-  isWeekLabel,
-  NPM_STATS_LABELS,
+  type NpmDaily,
   type Npm30Days,
   type Npm90Days,
-  type NpmDaily,
-  type NpmFacts,
   type NpmPackage,
   type NpmStatsLabels,
+  NPM_STATS_LABELS,
+  formatCompact,
+  formatShare,
+  formatDayTick,
+  formatWeekTick,
+  formatWeekday,
+  isWeekLabel,
+  weekToDate,
+  isoWeekday,
+  trailingSum,
   type NpmTotals,
-  npmFacts,
+  combineTotals,
   type PeriodChange,
   periodChange,
-  rangeRows,
   rangeTrend,
-  trailingSum,
-  weekToDate,
+  rangeRows,
+  type NpmFacts,
+  npmFacts,
 } from "./core";
-export { NpmDownloadsChart, type NpmDownloadsChartProps } from "./downloads-chart";
-export { NpmStats, type NpmStatsProps } from "./npm-stats";
-export { NpmPackageBreakdown, type NpmPackageBreakdownProps } from "./package-breakdown";
-export { NpmSparkline, type NpmSparklineProps } from "./sparkline";
-export { TrendBadge, type TrendBadgeProps } from "./trend-badge";
-export { NPM_STATS_LAYOUT, type NpmStatsRange, type NpmStatsVariant, npmStats, packageFill } from "./variants";
+export { npmStats, type NpmStatsVariant, type NpmStatsRange, NPM_STATS_LAYOUT, packageFill } from "./variants";

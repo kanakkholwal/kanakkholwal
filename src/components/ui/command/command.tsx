@@ -5,10 +5,10 @@ import { Command as CommandPrimitive, defaultFilter, useCommandState } from "cmd
 import type { ComponentProps, ReactNode } from "react";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { dialogFrame } from "@/components/ui/dialog/variants";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group/toggle-group";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip/tooltip";
 import { cn } from "@/lib/cn";
 import { offsetBox, type PillBox, pillStyle, pressedBox } from "@/lib/pill";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group/index";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip/tooltip";
 import { rankCommandMatch } from "./score";
 import { type CommandVariant, commandFrame } from "./variants";
 
@@ -96,6 +96,7 @@ export function CommandDialog({
         <DialogPrimitive.Popup
           data-slot="command-dialog"
           data-variant={variant}
+          aria-modal="true"
           className={cn(styles.popup(), styles.panel(), className)}
         >
           {/* Matches shadcn's own CommandDialog: a real Title/Description carries the
@@ -201,6 +202,7 @@ export function CommandFilters({
   const [box, setBox] = useState<PillBox | null>(null);
   const [ready, setReady] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run triggers the body never reads: value, children.
   useLayoutEffect(() => {
     setBox(pressedBox(pill.current?.parentElement));
   }, [value, children]);
@@ -279,6 +281,7 @@ export function CommandList({ className, children, ...props }: ComponentProps<ty
   const [box, setBox] = useState<PillBox | null>(null);
   const [glide, setGlide] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run triggers the body never reads: activeValue, children.
   useEffect(() => {
     const row = el.current?.querySelector<HTMLElement>('[data-selected="true"]');
     setBox(row ? offsetBox(row) : null);
@@ -295,6 +298,7 @@ export function CommandList({ className, children, ...props }: ComponentProps<ty
     <CommandPrimitive.List
       ref={el}
       data-slot="command-list"
+      aria-label="Suggestions"
       className={cn(styles.list(), className)}
       onPointerMove={() => setGlide(true)}
       {...props}

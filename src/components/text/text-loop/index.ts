@@ -1,8 +1,8 @@
-export { TextLoop, type TextLoopProps } from "./text-loop";
+export { type TextLoopProps, TextLoop } from "./text-loop";
 export {
+  textLoop,
+  type TextLoopVariant,
   type TextLoopDirection,
   type TextLoopSize,
-  type TextLoopVariant,
-  textLoop,
   textLoopRollStep,
 } from "./variants";

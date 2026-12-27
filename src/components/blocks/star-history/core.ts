@@ -1,3 +1,4 @@
+/** A single point on a star history: cumulative stars at end of `date`. */
 export interface StarDatum {
   date: Date;
   stars: number;

@@ -31,14 +31,13 @@ function entries(): Entry[] {
     ...[...categories].map((c) => ({ path: `/docs/${c}`, changefreq: "weekly", priority: 0.8 })),
     ...pages.map((p) => ({
       path: p.url,
-      lastModified: p.data.lastModified,
+      lastModified: p.data.updated ?? p.data.date,
       changefreq: "weekly",
       priority: 0.8,
       image: `/og/docs/${p.slugs.join("/")}?v=${OG_VERSION}`,
     })),
     ...getProjectList().map((p) => ({
       path: `/projects/${p.id}`,
-      lastModified: p.lastModified,
       changefreq: "monthly",
       priority: 0.7,
       image: `/projects/og?slug=${p.id}&v=${OG_VERSION}`,

@@ -1,8 +1,9 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { toBody } from "@/lib/content.types";
 import { getProjectList, source as projectSource } from "@/lib/project.source";
-import { source as docsSource, getReadTime, toDocMeta } from "@/lib/source";
-import { getWorkExperienceList } from "@/lib/work.source";
+import { source as docsSource, getReadTime, sortedDocs, toDocMeta } from "@/lib/source";
+import { getWorkExperienceList, source as workSource } from "@/lib/work.source";
 import { getProjectResult } from "~/lib/analytics/service";
 import { cacheResponse } from "./http-cache";
 
@@ -28,14 +29,16 @@ export const getProjectPage = createServerFn({ method: "GET" })
     if (!page) throw notFound();
     const project = getProjectList().find((p) => p.path === page.path);
     if (!project) throw notFound();
-    return { project, analytics: await getProjectResult(project.id) };
+    const [{ content }, analytics] = await Promise.all([page.data.load(), getProjectResult(project.id)]);
+    return { project, content: toBody(content), analytics };
   });
 
-function sortedDocs() {
-  return docsSource
-    .getPages()
-    .toSorted((a, b) => new Date(b.data.lastModified ?? 0).getTime() - new Date(a.data.lastModified ?? 0).getTime());
-}
+/** Compiled work write-ups keyed by `path`, for the home page's experience rows. */
+export const getWorkBodies = createServerFn({ method: "GET" }).handler(async () => {
+  const pages = workSource.getPages();
+  const bodies = await Promise.all(pages.map(async (p) => [p.path, toBody((await p.data.load()).content)] as const));
+  return Object.fromEntries(bodies);
+});
 
 export const getDocsIndex = createServerFn({ method: "GET" }).handler(async () => sortedDocs().map(toDocMeta));
 
@@ -52,8 +55,11 @@ export const getDocPage = createServerFn({ method: "GET" })
   .handler(async ({ data: slugs }) => {
     const page = docsSource.getPage(slugs);
     if (!page) throw notFound();
+    const { content, toc } = await page.data.load();
     return {
       doc: toDocMeta(page),
+      content: toBody(content),
+      toc,
       readTime: await getReadTime(page),
       others: sortedDocs()
         .filter((p) => p.url !== page.url)

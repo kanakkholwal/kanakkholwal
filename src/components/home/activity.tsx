@@ -29,11 +29,11 @@ export function Activity({ days }: { days: { date: string; count: number }[] }) 
             </ArrowLink>
           </p>
           <div className="flex flex-wrap gap-2">
-            <ButtonLink href={CAL_URL} variant="default" size="md" className="group/roll">
+            <ButtonLink href={CAL_URL} variant="default" size="default" className="group/roll">
               <Icon name="calendar" />
               <RollText text="Book an intro call" groupHover size="sm" />
             </ButtonLink>
-            <ButtonLink href={`mailto:${EMAIL}`} variant="outline" size="md" className="group/roll">
+            <ButtonLink href={`mailto:${EMAIL}`} variant="outline" size="default" className="group/roll">
               <Icon name="mail" />
               <RollText text="Send an email" groupHover size="sm" />
             </ButtonLink>

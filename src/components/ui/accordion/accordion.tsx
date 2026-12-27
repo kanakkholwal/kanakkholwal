@@ -3,6 +3,9 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
+import { type AccordionMotion, accordion } from "./variants";
+
+export type { AccordionMotion };
 
 type AccordionType = "single" | "multiple";
 
@@ -18,6 +21,7 @@ export type AccordionProps = Omit<
   value?: string | string[];
   defaultValue?: string | string[];
   onValueChange?: (value: string | string[]) => void;
+  motion?: AccordionMotion;
 };
 
 const toList = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);
@@ -28,18 +32,20 @@ export function Accordion({
   value,
   defaultValue,
   onValueChange,
+  motion = "smooth",
   className,
   ...props
 }: AccordionProps) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
+      data-motion={motion}
       multiple={type === "multiple"}
       value={toList(value)}
       defaultValue={toList(defaultValue)}
       onValueChange={(next: string[]) => onValueChange?.(type === "multiple" ? next : (next[0] ?? ""))}
       keepMounted
-      className={cn("divide-y divide-border overflow-hidden rounded-xl border border-border", className)}
+      className={cn(accordion({ motion }), className)}
       {...props}
     />
   );
@@ -67,7 +73,7 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
           fill="none"
           aria-hidden
           data-slot="accordion-icon"
-          className="size-4 shrink-0 text-muted-foreground transition-[rotate] duration-(--duration-exit) ease-(--ease-out) group-data-[panel-open]/accordion-trigger:rotate-180 group-data-[panel-open]/accordion-trigger:duration-(--duration-overlay) motion-reduce:transition-none"
+          className="size-4 shrink-0 text-muted-foreground transition-[rotate] duration-(--accordion-duration) ease-(--accordion-ease) group-data-[panel-open]/accordion-trigger:rotate-180 group-data-[panel-open]/accordion-trigger:duration-(--accordion-open-duration) group-data-[panel-open]/accordion-trigger:ease-(--accordion-open-ease) motion-reduce:transition-none"
         >
           <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -78,14 +84,25 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
 
 export function AccordionContent({ className, children, ...props }: ComponentProps<typeof AccordionPrimitive.Panel>) {
   return (
-    // A closed panel is `hidden`, so a 0fr→1fr grid has no start frame on open. Base UI's measured height plus
-    // starting/ending styles animates both ways.
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-(--duration-dropdown) ease-(--ease-out-quad) data-[open]:duration-(--duration-collapse) data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none"
+      className="group/accordion-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-(--accordion-duration) ease-(--accordion-ease) data-[open]:grid-rows-[1fr] data-[open]:[--accordion-duration:var(--accordion-open-duration)] data-[open]:[--accordion-ease:var(--accordion-open-ease)] motion-reduce:transition-none"
+      // The grid-rows transition owns the size, so the primitive's `hidden` and measured height are
+      // dropped: switching items would otherwise flash the closing panel at its measured height.
+      render={(renderProps, state) => <div {...renderProps} hidden={undefined} style={undefined} inert={!state.open} />}
       {...props}
     >
-      <div className={cn("px-4 pb-3 text-muted-foreground text-sm leading-relaxed", className)}>{children}</div>
+      <div className="overflow-hidden">
+        <div
+          className={cn(
+            // The answer settles into place as the panel opens, and lifts back as it closes.
+            "px-4 pb-3 text-muted-foreground text-sm leading-relaxed translate-y-(--accordion-content-y) scale-y-(--accordion-content-scale) opacity-0 transition-[translate,scale,opacity] duration-(--accordion-duration) ease-(--accordion-ease) origin-top group-data-[open]/accordion-panel:translate-y-0 group-data-[open]/accordion-panel:scale-y-100 group-data-[open]/accordion-panel:opacity-100 motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:scale-y-100",
+            className,
+          )}
+        >
+          {children}
+        </div>
+      </div>
     </AccordionPrimitive.Panel>
   );
 }

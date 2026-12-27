@@ -3,7 +3,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { appConfig, resume_link } from "root/project.config";
 import { Icon, type IconType } from "@/components/icons";
 import Link from "@/components/link";
-import { GibberishText } from "@/components/text/gibberish-text";
 import { RollText } from "@/components/text/roll-text";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip/tooltip";
 import { cn } from "@/lib/cn";
@@ -55,9 +54,7 @@ export function Sidebar() {
         {SITE_NAME}
         <span className="text-muted-foreground">.{SITE_TLD.join(".")}</span>
       </p>
-      <p className="mt-3 text-muted-foreground text-sm leading-6 text-pretty">
-        {appConfig.displayName}, product engineer. Interfaces, tooling and the details in between.
-      </p>
+      <p className="mt-3 text-muted-foreground text-sm leading-6 text-pretty">{appConfig.bio}</p>
 
       {groups.map((group) => (
         <NavGroup key={group.title} title={group.title} items={group.items} pathname={pathname} />
@@ -114,9 +111,7 @@ function NavGroup({ title, items, pathname }: { title: string; items: Item[]; pa
 
   return (
     <nav aria-label={title} className="mt-6 border-border border-t border-dashed pt-5">
-      <p className="mb-2 text-muted-foreground uppercase">
-        <GibberishText text={title} className="min-w-0 text-xs tracking-widest" />
-      </p>
+      <p className="mb-2 font-medium text-muted-foreground text-xs">{title}</p>
       <ul ref={list} className="relative -mx-2 flex flex-col">
         <span
           aria-hidden
@@ -151,7 +146,7 @@ function NavGroup({ title, items, pathname }: { title: string; items: Item[]; pa
                   className="flex-1 cursor-[inherit] truncate"
                 />
                 {item.count !== undefined ? (
-                  <span className="font-mono text-muted-foreground text-xs tabular-nums">{item.count}</span>
+                  <span className="text-muted-foreground text-xs tabular-nums">{item.count}</span>
                 ) : null}
               </Link>
             </li>

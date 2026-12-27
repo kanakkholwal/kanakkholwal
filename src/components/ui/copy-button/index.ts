@@ -1,1 +1,1 @@
-export { CopyButton, type CopyButtonProps } from "./copy-button";
+export { type CopyButtonProps, CopyButton } from "./copy-button";

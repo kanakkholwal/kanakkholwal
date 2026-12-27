@@ -244,7 +244,7 @@ export function SearchAction() {
         <IconRoll name="command" className="size-4" />
       </TooltipTrigger>
       <TooltipContent>
-        Search <kbd className="ml-1 font-mono text-muted-foreground">Ctrl K</kbd>
+        Search <kbd className="ml-1 text-muted-foreground">Ctrl K</kbd>
       </TooltipContent>
     </Tooltip>
   );

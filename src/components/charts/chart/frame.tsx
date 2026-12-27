@@ -11,9 +11,9 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/cn";
-import { useChart } from "./chart";
 import { type ActivePoint, type ChartPhase, type Datum, isLoadingPhase, type Margin, type TooltipRow } from "./core";
 import { chart } from "./variants";
+import { useChart } from "./chart";
 
 export type TickScale = ((value: unknown) => number) & {
   ticks: (count?: number) => unknown[];
@@ -207,9 +207,11 @@ export function ChartFrame({
         </thead>
         <tbody>
           {table.rows.map((row, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
             <tr key={index}>
               <th scope="row">{row.header}</th>
               {row.cells.map((cell, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
                 <td key={i}>{cell}</td>
               ))}
             </tr>

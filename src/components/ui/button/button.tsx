@@ -1,10 +1,14 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { type ButtonSize, type ButtonVariant, button, isIconSize } from "./variants";
+import { type ButtonRoundness, type ButtonSize, type ButtonVariant, button, buttonFace, isIconSize } from "./variants";
+
+const faceStyles = buttonFace();
 
 type Base = {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** `full` makes a pill; the default keeps the size's ladder radius. */
+  roundness?: ButtonRoundness;
   loading?: boolean;
   loadingLabel?: string;
   children?: ReactNode;
@@ -17,17 +21,13 @@ export type ButtonProps = Base &
     | ({ href?: undefined } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof Base>)
   );
 
-// The hidden face leaves the flow, so the button is sized by what it shows, not by "Loading…".
-const FACE =
-  "col-start-1 row-start-1 flex items-center justify-center gap-2 whitespace-nowrap transition-[opacity,transform,scale,translate,filter] duration-(--duration-base) ease-[var(--ease-out)] motion-reduce:transition-none data-[on=false]:pointer-events-none data-[on=false]:absolute data-[on=false]:inset-0 data-[on=false]:translate-y-[3px] data-[on=false]:opacity-0 data-[on=false]:blur-[3px]";
-
 function Faces({ loading, loadingLabel, size, children }: Required<Pick<Base, "loading">> & Base) {
   return (
-    <span className="relative grid place-items-center">
-      <span className={FACE} data-on={!loading} aria-hidden={loading}>
+    <span className={faceStyles.wrap()}>
+      <span className={faceStyles.face()} data-on={!loading} aria-hidden={loading}>
         {children}
       </span>
-      <span className={FACE} data-on={loading} aria-hidden={!loading}>
+      <span className={faceStyles.face()} data-on={loading} aria-hidden={!loading}>
         <Spinner spinning={loading} />
         {isIconSize(size) ? <span className="sr-only">{loadingLabel}</span> : loadingLabel}
       </span>
@@ -51,9 +51,19 @@ function Spinner({ spinning }: { spinning: boolean }) {
 }
 
 export function Button(props: ButtonProps) {
-  const { variant, size, loading = false, loadingLabel = "Loading…", children, className, ...rest } = props;
+  // Defaulted here, not only in tv(), so `data-variant` is always written for nested parts to read.
+  const {
+    variant = "default",
+    size,
+    roundness,
+    loading = false,
+    loadingLabel = "Loading…",
+    children,
+    className,
+    ...rest
+  } = props;
 
-  const classes = cn(button({ variant, size }), className);
+  const classes = cn(button({ variant, size, roundness }), className);
   const face = (
     <Faces loading={loading} loadingLabel={loadingLabel} size={size}>
       {children}

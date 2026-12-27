@@ -1,9 +1,9 @@
 export {
-  Line,
-  LineChart,
   type LineChartProps,
+  LineChart,
   type LineProps,
-  ProfitLossLine,
+  Line,
   type ProfitLossLineProps,
+  ProfitLossLine,
 } from "./line-chart";
-export { LINE_CURVES, type LineCurve, type LineVariant, line, type ProfitLossEncoding, profitLoss } from "./variants";
+export { line, type LineCurve, type LineVariant, LINE_CURVES, profitLoss, type ProfitLossEncoding } from "./variants";

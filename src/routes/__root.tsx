@@ -1,7 +1,6 @@
 /// <reference types="vite/client" />
 
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-import { RootProvider } from "fumadocs-ui/provider/tanstack";
 import { ThemeProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/tanstack-router";
 import type { ReactNode } from "react";
@@ -96,14 +95,12 @@ function RootDocument({ children }: { children: ReactNode }) {
       <body className="min-h-dvh">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TooltipProvider delay={400}>
-            <RootProvider theme={{ enabled: false }} search={{ enabled: false }}>
-              <NuqsAdapter>
-                <CommandMenuProvider>
-                  <Intro />
-                  <SiteShell>{children}</SiteShell>
-                </CommandMenuProvider>
-              </NuqsAdapter>
-            </RootProvider>
+            <NuqsAdapter>
+              <CommandMenuProvider>
+                <Intro />
+                <SiteShell>{children}</SiteShell>
+              </CommandMenuProvider>
+            </NuqsAdapter>
             <Toaster />
           </TooltipProvider>
         </ThemeProvider>

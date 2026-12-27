@@ -1,8 +1,10 @@
-import { Meta } from "@/components/site/page";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion/accordion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar/avatar";
 import { cn } from "@/lib/cn";
-import { useWorkExperiences, WorkBody, type WorkExperienceType } from "@/lib/content";
+import { Prose } from "@/components/prose/prose";
+import { Meta } from "@/components/site/page";
+import { useWorkExperiences, type WorkExperienceType } from "@/lib/content";
+import type { CompiledBody } from "@/lib/content.types";
 
 const initials = (name: string) =>
   name
@@ -13,19 +15,19 @@ const initials = (name: string) =>
     .toUpperCase();
 
 /** Work history as quiet rows; a row opens in place to the full write-up. */
-export function Experience() {
+export function Experience({ bodies }: { bodies: Record<string, CompiledBody> }) {
   const work = useWorkExperiences();
 
   return (
     <Accordion className="-mx-3 flex flex-col divide-y-0 overflow-visible rounded-none border-0">
       {work.map((job) => (
-        <ExperienceRow key={job.path} job={job} />
+        <ExperienceRow key={job.path} job={job} body={bodies[job.path]} />
       ))}
     </Accordion>
   );
 }
 
-function ExperienceRow({ job }: { job: WorkExperienceType }) {
+function ExperienceRow({ job, body }: { job: WorkExperienceType; body?: CompiledBody }) {
   const range = `${job.startDate} → ${job.isOngoing || !job.endDate ? "Now" : job.endDate}`;
   return (
     <AccordionItem className="rounded-xl transition-colors data-[open]:bg-foreground/[0.03]">
@@ -55,7 +57,7 @@ function ExperienceRow({ job }: { job: WorkExperienceType }) {
           {job.location} · {job.locationType}
         </p>
         <div className="prose prose-sm max-w-none prose-li:my-1 prose-ul:my-2 prose-p:my-2">
-          <WorkBody path={job.path} />
+          {body ? <Prose nodes={body} /> : null}
         </div>
       </AccordionContent>
     </AccordionItem>

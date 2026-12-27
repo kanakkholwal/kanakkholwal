@@ -9,8 +9,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip/tooltip";
 import { cn } from "@/lib/cn";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip/tooltip";
 import {
   buildGrid,
   GITHUB_CALENDAR_LABELS,
@@ -69,7 +69,7 @@ export function GithubCalendar({
   days,
   variant = "default",
   shape = "rounded",
-  size = "md",
+  size = "default",
   tone = "scale",
   title,
   showTotal = true,

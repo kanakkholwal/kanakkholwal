@@ -30,7 +30,7 @@ Point the custom domain (`kanakkholwal.eu.org`) at the Worker under Workers & Pa
 
 ## Notes
 
-- Worker upload is about 2.7 MB gzipped (`wrangler deploy --dry-run`), mostly the takumi OG-image wasm and fumadocs. That fits Workers Paid (10 MB) and sits just under the Free plan's 3 MB cap.
+- Worker upload is about 2.7 MB gzipped (`wrangler deploy --dry-run`), mostly the takumi OG-image wasm and the compiled posts. That fits Workers Paid (10 MB) and sits just under the Free plan's 3 MB cap.
 - Data is cached in two layers (`src/lib/cache.ts`): `memo` per isolate, and `edgeMemo` on the Cache API so every isolate in a data centre shares one result. The Cache API is a no-op on `*.workers.dev`, so the shared layer only works on the custom domain. Failed or partial results are never shared and retry after a minute.
 - Server functions send `Cache-Control` so browsers reuse responses (`src/server/http-cache.ts`); page HTML is never cached.
 - Upstream calls stay under the subrequest limit by batching: one bulk npm request for unscoped packages, one GraphQL query for every repo's stars, GA `batchRunReports`, and four HogQL queries per PostHog project.

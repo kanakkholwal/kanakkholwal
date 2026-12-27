@@ -1,3 +1,5 @@
+/** Lifts exact and prefix matches of an item's value above looser fuzzy matches.
+ * Without it, "line chart" ranks "Live Line Chart" first. */
 export function rankCommandMatch(base: number, value: string, search: string): number {
   if (base <= 0) return 0;
   const query = search.trim().toLowerCase();

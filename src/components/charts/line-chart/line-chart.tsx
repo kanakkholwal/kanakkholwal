@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useChart } from "@/components/charts/chart/chart";
 import {
   type FadeEdges,
   fadeStops,
@@ -13,8 +12,9 @@ import {
   seriesVisibleInPhase,
   toDate,
 } from "@/components/charts/chart/core";
-import { useActivePoint } from "@/components/charts/chart/frame";
 import { CHART_DURATION, tween } from "@/components/charts/chart/motion";
+import { useChart } from "@/components/charts/chart/chart";
+import { useActivePoint } from "@/components/charts/chart/frame";
 import { TimeSeriesChart, type TimeSeriesChartProps, usePlot } from "@/components/charts/chart/time-series";
 import { splitAtBaseline } from "@/components/charts/chart-series/core";
 import { DashTail } from "@/components/charts/chart-series/dash-tail";
@@ -207,6 +207,7 @@ export function ProfitLossLine({
     <g data-slot="chart-profit-loss" data-series={dataKey} clipPath={`url(#${clipId})`} className={className}>
       {segments.map((segment, i) => (
         <path
+          // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
           key={`${i}-${segment.positive}`}
           data-sign={segment.positive ? "positive" : "negative"}
           d={linePath(

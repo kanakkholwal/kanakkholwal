@@ -12,9 +12,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { useChart } from "@/components/charts/chart/chart";
 import type { ChartPhase, ChartStatus, Datum, Margin, SeriesConfig, TooltipRow } from "@/components/charts/chart/core";
 import { announceRows, hoverThrottle } from "@/components/charts/chart/core";
+import { CHART_EASE, type Playback, prefersReducedMotion, tween } from "@/components/charts/chart/motion";
+import { useChart } from "@/components/charts/chart/chart";
 import {
   ActivePointProvider,
   type CartesianContextValue,
@@ -22,7 +23,6 @@ import {
   ChartFrame,
   type TickScale,
 } from "@/components/charts/chart/frame";
-import { CHART_EASE, type Playback, prefersReducedMotion, tween } from "@/components/charts/chart/motion";
 import {
   useActiveIndex,
   useAnimatedDomain,
@@ -603,6 +603,7 @@ function BarSkeleton() {
               : i * step + (step - width) / 2;
             return orientation === "vertical" ? (
               <rect
+                // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
                 key={i}
                 className={styles.skeleton()}
                 x={start}
@@ -613,6 +614,7 @@ function BarSkeleton() {
               />
             ) : (
               <rect
+                // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
                 key={i}
                 className={styles.skeleton()}
                 x={0}

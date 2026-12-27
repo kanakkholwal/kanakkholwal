@@ -1,1 +1,1 @@
-export { Toaster, type ToasterProps, toast } from "./toaster";
+export { type ToasterProps, toast, Toaster } from "./toaster";

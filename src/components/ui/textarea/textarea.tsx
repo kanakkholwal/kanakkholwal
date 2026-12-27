@@ -1,8 +1,9 @@
 "use client";
 
-import type { TextareaHTMLAttributes } from "react";
-import { useId, useLayoutEffect, useRef } from "react";
+import type { ComponentProps, TextareaHTMLAttributes } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
+import { RollingDigits } from "@/components/text/rolling-digits/rolling-digits";
 import { type TextareaSize, type TextareaVariant, textarea } from "./variants";
 
 export type { TextareaSize, TextareaVariant };
@@ -13,33 +14,24 @@ export interface TextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   autoGrow?: boolean;
   maxRows?: number;
   invalid?: boolean;
-  label?: string;
-  description?: string;
-  showCount?: boolean;
 }
 
+/** A bare textarea, so it can replace a shadcn one; label it with Field, FieldLabel and FieldDescription. */
 export function Textarea({
   className,
   rows = 3,
-  size = "md",
-  variant = "outline",
+  size = "default",
+  variant = "ring",
   autoGrow = false,
   maxRows = 10,
   invalid = false,
-  label,
-  description,
-  showCount = false,
-  maxLength,
   value,
-  id: idProp,
   ...rest
 }: TextareaProps) {
-  const autoId = useId();
-  const id = idProp ?? autoId;
   const ref = useRef<HTMLTextAreaElement>(null);
 
-  // Height follows content, never eases: easing lags behind the character just typed.
-  // useLayoutEffect, not useEffect: a post-paint resize would show one frame at the old height.
+  // Layout effect, no easing: height must match the text before paint and never lag a keystroke.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run triggers the body never reads: value.
   useLayoutEffect(() => {
     const el = ref.current;
     if (!autoGrow || !el) return;
@@ -48,48 +40,36 @@ export function Textarea({
     el.style.height = `${Math.min(el.scrollHeight, line * maxRows)}px`;
   }, [autoGrow, maxRows, value]);
 
-  const field = (
+  return (
     <textarea
+      data-slot="textarea"
       {...rest}
-      id={id}
       ref={ref}
       rows={rows}
       value={value}
-      maxLength={maxLength}
       aria-invalid={invalid || rest["aria-invalid"] || undefined}
-      aria-describedby={description ? `${id}-description` : rest["aria-describedby"]}
       className={cn(textarea({ size, variant, autoGrow }), className)}
     />
   );
+}
 
-  // Bare, so this can replace a shadcn textarea; the wrapper only appears with a label.
-  if (!label && !description && !showCount) return field;
+export interface TextareaCountProps extends Omit<ComponentProps<"p">, "children"> {
+  /** Characters typed so far. */
+  value: number;
+  /** The textarea's `maxLength`, printed after the count. */
+  max?: number;
+}
 
+/** A rolling character count for under a Textarea. */
+export function TextareaCount({ value, max, className, ...props }: TextareaCountProps) {
   return (
-    <div className="flex w-full flex-col gap-1.5">
-      {label ? (
-        <label htmlFor={id} className="font-medium text-foreground text-sm">
-          {label}
-        </label>
-      ) : null}
-
-      {field}
-
-      {description || showCount ? (
-        <div className="flex items-start justify-between gap-3">
-          {description ? (
-            <p id={`${id}-description`} className="text-muted-foreground text-xs leading-relaxed">
-              {description}
-            </p>
-          ) : null}
-          {showCount ? (
-            <p className="ml-auto shrink-0 font-mono text-muted-foreground text-xs tabular-nums">
-              {String(value ?? "").length}
-              {maxLength ? `/${maxLength}` : ""}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
-    </div>
+    <p
+      data-slot="textarea-count"
+      className={cn("ml-auto shrink-0 text-muted-foreground text-xs tabular-nums", className)}
+      {...props}
+    >
+      <RollingDigits value={value} startOnView={false} />
+      {max ? `/${max}` : ""}
+    </p>
   );
 }

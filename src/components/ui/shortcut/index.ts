@@ -1,2 +1,2 @@
-export { Shortcut, type ShortcutProps } from "./shortcut";
-export { type ShortcutSize, type ShortcutVariant, shortcutCap } from "./variants";
+export { type ShortcutProps, Shortcut } from "./shortcut";
+export { shortcutCap, type ShortcutVariant, type ShortcutSize } from "./variants";

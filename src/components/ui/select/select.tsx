@@ -2,24 +2,22 @@
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import type { ComponentProps, ReactNode } from "react";
-import { ANCHORED } from "@/lib/anchor";
+import { createContext, useContext } from "react";
 import { cn } from "@/lib/cn";
 import { menu } from "@/lib/menu";
-import {
-  type SelectContentSize,
-  type SelectTriggerSize,
-  type SelectTriggerVariant,
-  selectContent,
-  selectTrigger,
-} from "./variants";
+import { ANCHORED } from "@/lib/anchor";
+import { type SelectContentSize, type SelectTriggerSize, type SelectTriggerVariant, selectTrigger } from "./variants";
 
 export type { SelectTriggerSize, SelectTriggerVariant };
+
+const SelectSizeContext = createContext<SelectTriggerSize>("default");
 
 export function Select({
   value,
   onValueChange,
   items = [],
   children,
+  size = "default",
   ...props
 }: Omit<
   ComponentProps<typeof SelectPrimitive.Root>,
@@ -28,16 +26,19 @@ export function Select({
   value?: string;
   onValueChange?: (value: string) => void;
   items?: ReadonlyArray<{ value: string; label: ReactNode }>;
+  size?: SelectTriggerSize;
 }) {
   return (
-    <SelectPrimitive.Root<string>
-      value={value || null}
-      onValueChange={(next) => onValueChange?.(next ?? "")}
-      items={items}
-      {...props}
-    >
-      {children}
-    </SelectPrimitive.Root>
+    <SelectSizeContext.Provider value={size}>
+      <SelectPrimitive.Root<string>
+        value={value || null}
+        onValueChange={(next) => onValueChange?.(next ?? "")}
+        items={items}
+        {...props}
+      >
+        {children}
+      </SelectPrimitive.Root>
+    </SelectSizeContext.Provider>
   );
 }
 
@@ -55,12 +56,17 @@ export function SelectTrigger({
   className,
   children,
   variant = "default",
-  size = "default",
+  size: sizeProp,
+  label,
   ...props
 }: ComponentProps<typeof SelectPrimitive.Trigger> & {
   variant?: SelectTriggerVariant;
   size?: SelectTriggerSize;
+  /** `celled` only: the row's name, shown at the start. */
+  label?: ReactNode;
 }) {
+  const rootSize = useContext(SelectSizeContext);
+  const size = sizeProp ?? rootSize;
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -69,10 +75,24 @@ export function SelectTrigger({
       className={cn(selectTrigger({ variant, size }), className)}
       {...props}
     >
+      {variant === "celled" ? <span className="truncate">{label}</span> : null}
       {children}
-      <SelectPrimitive.Icon className="[&>svg]:transition-[transform,scale,translate,rotate] [&>svg]:duration-[var(--duration-exit)] [&>svg]:ease-[var(--ease-out)] data-[popup-open]:[&>svg]:rotate-180 data-[popup-open]:[&>svg]:duration-[var(--duration-dropdown)] motion-reduce:[&>svg]:transition-none">
+      <SelectPrimitive.Icon
+        data-slot="select-icon"
+        className={cn(
+          "ms-auto [&>svg]:transition-[transform,scale,translate,rotate] [&>svg]:duration-[var(--duration-exit)] [&>svg]:ease-[var(--ease-ui-out)] motion-reduce:[&>svg]:transition-none",
+          variant !== "celled" &&
+            "data-[popup-open]:[&>svg]:rotate-180 data-[popup-open]:[&>svg]:duration-[var(--duration-dropdown)]",
+        )}
+      >
         <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-3.5 shrink-0 text-muted-foreground">
-          <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d={variant === "celled" ? "m5 6.5 3-3 3 3M5 9.5l3 3 3-3" : "m4 6 4 4 4-4"}
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
@@ -87,7 +107,7 @@ export function SelectContent({
   side = "bottom",
   sideOffset = 6,
   alignItemWithTrigger = false,
-  size,
+  size: sizeProp,
   ...props
 }: ComponentProps<typeof SelectPrimitive.Popup> &
   Pick<
@@ -97,6 +117,8 @@ export function SelectContent({
     /** Match the trigger's `size`. */
     size?: SelectContentSize;
   }) {
+  const rootSize = useContext(SelectSizeContext);
+  const size = sizeProp ?? rootSize;
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -110,12 +132,12 @@ export function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-size={size}
+          data-align-trigger={alignItemWithTrigger || undefined}
           className={cn(
             ANCHORED,
-            menu().surface(),
+            menu({ size }).surface(),
             // At least the trigger's width, growing to the longest option so labels never clip.
             "static z-50 max-h-[min(16rem,var(--available-height))] w-max min-w-[var(--anchor-width)] max-w-[min(24rem,var(--available-width))] overflow-x-hidden overflow-y-auto scroll-area",
-            selectContent({ size }),
             className,
           )}
           {...props}
@@ -157,7 +179,7 @@ export function SelectLabel({ className, ...props }: ComponentProps<typeof Selec
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn("px-2.5 py-1.5 font-medium text-muted-foreground text-xs", className)}
+      className={cn("px-2 py-1.5 font-medium text-muted-foreground text-xs", className)}
       {...props}
     />
   );
@@ -167,7 +189,7 @@ export function SelectSeparator({ className, ...props }: ComponentProps<typeof S
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("-mx-1 my-1 border-border", className)}
+      className={cn("-mx-1 my-1 h-[0.5px] bg-foreground/[0.06] dark:bg-foreground/[0.08]", className)}
       {...props}
     />
   );

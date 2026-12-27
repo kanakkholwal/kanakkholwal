@@ -1,14 +1,14 @@
+export { type RollingDigitsProps, RollingDigits } from "./rolling-digits";
 export {
-  formatRollingDigits,
-  type RollingDigitCell,
   type RollingDigitsLocale,
+  type RollingDigitCell,
+  formatRollingDigits,
   rollingDigitCells,
   rollsUp,
 } from "./format";
-export { RollingDigits, type RollingDigitsProps } from "./rolling-digits";
 export {
+  rollingDigits,
+  type RollingDigitsVariant,
   type RollingDigitsDirection,
   type RollingDigitsSize,
-  type RollingDigitsVariant,
-  rollingDigits,
 } from "./variants";

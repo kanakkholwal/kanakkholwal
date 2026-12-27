@@ -1,3 +1,3 @@
-export { Area, AreaChart, type AreaChartProps, type AreaProps } from "./area-chart";
-export { areaPath, type Band, bandPoints, bandSignature, stackBase, stackMax } from "./geometry";
-export { type AreaVariant, area } from "./variants";
+export { type AreaChartProps, AreaChart, type AreaProps, Area } from "./area-chart";
+export { type Band, stackBase, bandPoints, stackMax, areaPath, bandSignature } from "./geometry";
+export { area, type AreaVariant } from "./variants";

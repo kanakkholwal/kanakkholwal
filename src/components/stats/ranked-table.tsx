@@ -55,7 +55,7 @@ export function RankedTable({
                   {item.label}
                 </span>
               </TableCell>
-              <TableCell className="px-2 py-1.5 text-right font-mono text-muted-foreground text-xs tabular-nums">
+              <TableCell className="px-2 py-1.5 text-right text-muted-foreground text-xs tabular-nums">
                 {number.format(item.value)}
               </TableCell>
             </TableRow>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef } from "react";
-import { useActivePoint } from "@/components/charts/chart/frame";
 import { CHART_SPRING, Spring } from "@/components/charts/chart/motion";
+import { useActivePoint } from "@/components/charts/chart/frame";
 import { usePlot } from "@/components/charts/chart/time-series";
 import { cn } from "@/lib/cn";
 import { highlightBounds } from "./core";

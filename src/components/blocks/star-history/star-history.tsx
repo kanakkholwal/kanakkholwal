@@ -1,7 +1,8 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
-import { Bar, BarChart, BarTooltip, BarXAxis, BarYAxis } from "@/components/charts/bar-chart";
+import { Badge } from "@/components/ui/badge/badge";
+import { Bar, BarChart, BarTooltip, BarXAxis, BarYAxis } from "@/components/charts/bar-chart/index";
 import {
   CartesianGrid,
   ChartContainer,
@@ -9,13 +10,12 @@ import {
   ChartTooltipContent,
   XAxis,
   YAxis,
-} from "@/components/charts/chart";
-import { Line, LineChart } from "@/components/charts/line-chart";
-import { RollingDigits } from "@/components/text/rolling-digits/rolling-digits";
-import { Badge } from "@/components/ui/badge/badge";
+} from "@/components/charts/chart/index";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty/empty";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs/tabs";
 import { cn } from "@/lib/cn";
+import { Line, LineChart } from "@/components/charts/line-chart/index";
+import { RollingDigits } from "@/components/text/rolling-digits/rolling-digits";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs/index";
 import {
   averagePerDay,
   bestDay,
@@ -105,7 +105,7 @@ export function StarHistory({
                   value={total}
                   format={compact}
                   durationMs={900}
-                  size="md"
+                  size="default"
                   className={cn("font-bold text-foreground", styles.heroValue())}
                 />
               ) : (
@@ -163,7 +163,7 @@ export function StarHistory({
                     <span className={styles.factNote()}>{formatDate(best.date, locale, FULL_DATE)}</span>
                   </>
                 ) : (
-                  "–"
+                  "-"
                 )}
               </Fact>
               <Fact label={labels.milestone} styles={styles}>
@@ -173,7 +173,7 @@ export function StarHistory({
                     <span className={styles.factNote()}>{formatDate(milestones.reached.date, locale, FULL_DATE)}</span>
                   </>
                 ) : (
-                  "–"
+                  "-"
                 )}
               </Fact>
               <Fact label={labels.nextMilestone} styles={styles}>
@@ -188,7 +188,7 @@ export function StarHistory({
                     ) : null}
                   </>
                 ) : (
-                  "–"
+                  "-"
                 )}
               </Fact>
             </dl>
@@ -213,13 +213,13 @@ export function StarHistory({
       {data.length > 0 ? (
         <dl className={styles.counts()}>
           <Count label={labels.firstStar} styles={styles}>
-            {first ? formatDate(first, locale, FULL_DATE) : "–"}
+            {first ? formatDate(first, locale, FULL_DATE) : "-"}
           </Count>
           <Count label={labels.avgPerDay} styles={styles}>
             {compact(averagePerDay(data))}
           </Count>
           <Count label={labels.lastStar} styles={styles}>
-            {lastStar ? formatDate(lastStar, locale, SHORT_DATE) : "–"}
+            {lastStar ? formatDate(lastStar, locale, SHORT_DATE) : "-"}
           </Count>
         </dl>
       ) : null}

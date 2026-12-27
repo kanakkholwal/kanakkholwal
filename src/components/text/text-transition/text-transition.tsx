@@ -21,7 +21,7 @@ function unitStyle(preset: TextTransitionPreset, index: number): CSSProperties {
   return {
     "--tt-duration": `${preset.durationMs}ms`,
     "--tt-delay": `${index * preset.staggerMs}ms`,
-    "--tt-ease": preset.easing ?? "var(--ease-out)",
+    "--tt-ease": preset.easing ?? "var(--ease-ui-out)",
     "--tt-from-opacity": preset.from.opacity ?? 1,
     "--tt-from-x": preset.from.x ?? "0px",
     "--tt-from-y": preset.from.y ?? "0px",
@@ -59,6 +59,7 @@ export function TextTransition({
   } else if (preset.target === "word") {
     const words = text.trim().split(/\s+/);
     nodes = words.map((word, index) => (
+      // biome-ignore lint/suspicious/noArrayIndexKey: items render in a fixed order and can repeat, so position is the identity.
       <Fragment key={`${text}-${variant}-${index}-${word}`}>
         {index > 0 ? " " : null}
         <span className="text-transition-unit inline-block" style={unitStyle(preset, index)}>
@@ -69,9 +70,11 @@ export function TextTransition({
   } else {
     nodes = [...text].map((char, index) =>
       char.trim() === "" ? (
+        // biome-ignore lint/suspicious/noArrayIndexKey: characters of one string never reorder, so position is the identity.
         <Fragment key={`${text}-${variant}-${index}`}>{char}</Fragment>
       ) : (
         <span
+          // biome-ignore lint/suspicious/noArrayIndexKey: characters of one string never reorder, so position is the identity.
           key={`${text}-${variant}-${index}`}
           className="text-transition-unit inline-block"
           style={unitStyle(preset, index)}

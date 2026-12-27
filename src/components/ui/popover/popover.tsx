@@ -2,9 +2,11 @@
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import type { ComponentProps } from "react";
-import { ANCHORED } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
-import { popover } from "./variants";
+import { ANCHORED } from "@/lib/anchor";
+import { type PopoverSize, popover } from "./variants";
+
+export type { PopoverSize };
 
 export const Popover = PopoverPrimitive.Root;
 
@@ -25,14 +27,17 @@ export function PopoverContent({
   side = "bottom",
   sideOffset = 4,
   anchor,
+  container,
+  size = "default",
   ...props
 }: ComponentProps<typeof PopoverPrimitive.Popup> &
-  Pick<
-    ComponentProps<typeof PopoverPrimitive.Positioner>,
-    "align" | "alignOffset" | "side" | "sideOffset" | "anchor"
-  >) {
+  Pick<ComponentProps<typeof PopoverPrimitive.Positioner>, "align" | "alignOffset" | "side" | "sideOffset" | "anchor"> &
+  Pick<ComponentProps<typeof PopoverPrimitive.Portal>, "container"> & {
+    size?: PopoverSize;
+  }) {
+  const styles = popover({ size });
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal container={container}>
       <PopoverPrimitive.Positioner
         anchor={anchor}
         align={align}
@@ -43,7 +48,8 @@ export function PopoverContent({
       >
         <PopoverPrimitive.Popup
           data-slot="popover-content"
-          className={cn(ANCHORED, "static", popover().surface(), popover().content(), className)}
+          data-size={size}
+          className={cn(ANCHORED, "static", styles.surface(), styles.content(), className)}
           {...props}
         />
       </PopoverPrimitive.Positioner>

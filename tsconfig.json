@@ -17,8 +17,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "~/*": ["./src/*"],
-      "root/*": ["./*"],
-      "fumadocs-mdx:collections/*": ["./.source/*"]
+      "root/*": ["./*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"],

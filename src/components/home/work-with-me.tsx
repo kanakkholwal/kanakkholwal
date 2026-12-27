@@ -98,7 +98,7 @@ export function WorkWithMe() {
                   <p className="font-medium text-sm">{a.title}</p>
                   <p className="text-muted-foreground text-sm leading-6 text-pretty">{a.line}</p>
                 </div>
-                <p className="mt-auto font-mono text-muted-foreground text-xs">{a.proof}</p>
+                <p className="mt-auto text-muted-foreground text-xs">{a.proof}</p>
               </div>
             </Link>
           </li>
@@ -111,11 +111,11 @@ export function WorkWithMe() {
       </p>
 
       <div className="flex flex-wrap gap-2">
-        <ButtonLink href={CAL_URL} variant="default" size="md" className="group/roll">
+        <ButtonLink href={CAL_URL} variant="default" size="default" className="group/roll">
           <Icon name="calendar" />
           <RollText text="Book an intro call" groupHover size="sm" />
         </ButtonLink>
-        <ButtonLink href={`mailto:${EMAIL}`} variant="outline" size="md" className="group/roll">
+        <ButtonLink href={`mailto:${EMAIL}`} variant="outline" size="default" className="group/roll">
           <Icon name="mail" />
           <RollText text="Send an email" groupHover size="sm" />
         </ButtonLink>

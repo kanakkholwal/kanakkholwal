@@ -1,2 +1,2 @@
-export { GibberishText, type GibberishTextProps } from "./gibberish-text";
-export { type GibberishTextSize, gibberishText } from "./variants";
+export { type GibberishTextProps, GibberishText } from "./gibberish-text";
+export { gibberishText, type GibberishTextSize } from "./variants";

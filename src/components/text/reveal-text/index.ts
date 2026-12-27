@@ -1,12 +1,13 @@
-export { RevealText, type RevealTextProps } from "./reveal-text";
+export { type RevealTextProps, RevealText } from "./reveal-text";
 export {
-  type RevealTextDirection,
-  type RevealTextSize,
-  type RevealTextSplit,
-  type RevealTextStaggerFrom,
-  type RevealTextTrigger,
-  type RevealUnit,
   revealText,
-  revealUnits,
+  type RevealTextVariant,
+  type RevealTextSplit,
+  type RevealTextTrigger,
+  type RevealTextDirection,
+  type RevealTextStaggerFrom,
+  type RevealTextSize,
+  type RevealUnit,
   staggerRank,
+  revealUnits,
 } from "./variants";

@@ -1,4 +1,4 @@
-import { Area, AreaChart } from "@/components/charts/area-chart";
+import { Area, AreaChart } from "@/components/charts/area-chart/index";
 import {
   CartesianGrid,
   type ChartConfig,
@@ -7,7 +7,7 @@ import {
   ChartTooltipContent,
   XAxis,
   YAxis,
-} from "@/components/charts/chart";
+} from "@/components/charts/chart/index";
 import { formatCompact, formatDayTick, isWeekLabel, weekToDate } from "./core";
 
 export interface NpmDownloadsChartProps {
